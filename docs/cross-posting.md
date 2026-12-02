@@ -193,12 +193,17 @@ with approved accessible fallbacks and links to the live original. Unsupported
 content without a fallback blocks that destination with a clear explanation.
 
 Use the full canonical site URL as the original-source reference, not its short
-alias. `danilop.link` can link to interactive companions or the original in copy.
-Every exported article body, including excerpts, begins with
-`The original article can be found [here](CANONICAL_ARTICLE_URL).`
-This opening attribution uses the direct article URL; aliases are not substituted
-automatically because the registry does not record verified activation. The
-canonical metadata and existing closing attribution retain that same URL.
+alias. Crawlers and platform link checks should reach the original without a
+redirect, and a visible short link whose text differs from its target reads as a
+tracking link. `danilop.link` can still link to interactive companions in copy.
+Every exported article body, including excerpts, begins with one italic line:
+`*Originally published on [danilop.net](CANONICAL_ARTICLE_URL).*`
+This replaced the earlier opening "The original article can be found here" and
+closing "Originally published at Notes Along the Way" lines on 2 December 2026:
+one descriptive link at the top, no repeat at the end. The line is a reader-facing
+attribution. Search engines rely on the canonical URL instead: the DEV payload
+sets `canonical_url`, and Medium sets it only when a story is created with
+**Import a story** from the live URL, not when content is pasted.
 The opening line participates in the payload hash, so existing enrolled copies
 receive it on their next permitted update; Medium uses the assisted edit workflow.
 Platform series mapping is optional: one chosen ordered collection can map to a

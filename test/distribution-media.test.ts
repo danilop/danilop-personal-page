@@ -14,6 +14,11 @@ import {
   type Payload,
 } from "../core/distribution";
 import {
+  emptyAssetManifest,
+  readAssetManifest,
+  writeAssetManifest,
+} from "../core/asset-manifest";
+import {
   MediaProfiles,
   PortableAssets,
   mediaPolicySchema,
@@ -162,7 +167,7 @@ test("cross-post charts, both diagram engines and local figures become real PNGs
   const body = exported.payload.body_markdown;
   assert(
     body.startsWith(
-      `The original article can be found [here](${exported.payload.canonical_url}).\n\n`,
+      `*Originally published on [danilop.net](${exported.payload.canonical_url}).*\n\n`,
     ),
   );
   assert.match(body, /Figure 1\. Notes become a book/);
@@ -331,7 +336,7 @@ test("Medium preserves Google URLs with an editor review step and exact-URL requ
   );
   assert(
     exported.payload.body_markdown.startsWith(
-      `The original article can be found [here](${exported.payload.canonical_url}).\n\n${google}\n`,
+      `*Originally published on [danilop.net](${exported.payload.canonical_url}).*\n\n${google}\n`,
     ),
   );
   assert.equal(exported.review[0].action, "embed-review");
@@ -392,7 +397,7 @@ test("profiles are replaceable, excerpt images use the same policy, and unsafe S
   assert.equal(external.review[0].action, "external-image");
   assert(
     external.payload.body_markdown.startsWith(
-      `The original article can be found [here](${external.payload.canonical_url}).\n\n`,
+      `*Originally published on [danilop.net](${external.payload.canonical_url}).*\n\n`,
     ),
   );
   assert.match(
@@ -444,4 +449,41 @@ test("configured media references become public HTTPS links in manual exports", 
     ),
   );
   assert(!exported.payload.body_markdown.includes("(media:"));
+});
+
+test("preparing a cross-post never pins its PNG over the website's SVG recipe", async (t) => {
+  const f = await fixture(t);
+  const before = process.cwd(),
+    oldPrepare = process.env.NOTES_ASSET_PREPARE;
+  t.after(() => {
+    process.chdir(before);
+    if (oldPrepare === undefined) delete process.env.NOTES_ASSET_PREPARE;
+    else process.env.NOTES_ASSET_PREPARE = oldPrepare;
+  });
+  const root = path.join(f.temp, "repo");
+  await fs.mkdir(path.join(root, "publishing"), { recursive: true });
+  await fs.copyFile("package-lock.json", path.join(root, "package-lock.json"));
+  for (const file of await fs.readdir("publishing"))
+    if (file.endsWith(".yaml") || file.endsWith(".json"))
+      await fs.copyFile(
+        path.join("publishing", file),
+        path.join(root, "publishing", file),
+      );
+  await writeAssetManifest(root, emptyAssetManifest());
+  process.chdir(root);
+  process.env.NOTES_ASSET_PREPARE = "1";
+  f.setBody('::block{ref="chart"}');
+  const exported = await exportPublication(
+    f.piece,
+    f.lib,
+    f.assignment,
+    origin,
+    f.options,
+  );
+  assert.match(exported.payload.body_markdown, /\.png\)/);
+  const recipes = Object.values((await readAssetManifest(root))!.recipes);
+  assert.deepEqual(
+    recipes.filter((name) => !name.endsWith(".svg")),
+    [],
+  );
 });

@@ -161,7 +161,9 @@ async function cached(
   const result = await imageResult(r, svg);
   const name = path.basename(result.asset);
   noteRenditionOrigin(name, `${r.owner} (${r.block.kind}, ${plugin})`);
-  await recordRecipe(key, name);
+  // Only the website's SVG pins a recipe. Cross-post exports convert the same
+  // rendering to PNG, and recording that would make the site reuse PNG bytes.
+  if (path.extname(name) === ".svg") await recordRecipe(key, name);
   return result;
 }
 export function publicEmbed(format: string, value: string) {

@@ -31,6 +31,11 @@ import {
   type Library,
 } from "./model";
 import { renderDocument } from "./render";
+/** Opening line of every external copy: a direct link to the canonical original. */
+function attribution(canonicalUrl: string) {
+  return `*Originally published on [danilop.net](${canonicalUrl}).*`;
+}
+
 export const assignmentSchema = z
   .object({
     piece: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -242,8 +247,7 @@ export async function exportPublication(
     /\]\(\/(?!\/)([^)]+)\)/g,
     (_, p) => `](${new URL("/" + p, origin).href})`,
   );
-  body = `The original article can be found [here](${canonical_url}).\n\n${body.trimStart()}`;
-  body += `\n\nOriginally published at [Notes Along the Way](${canonical_url}).\n`;
+  body = `${attribution(canonical_url)}\n\n${body.trim()}\n`;
   const tags = a.overrides.tags ?? piece.tags;
   if (tags.length > 4 && profile.id === "dev")
     throw Error("DEV supports four tags; specify destination overrides");

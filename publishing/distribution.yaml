@@ -1,2 +1,22 @@
 schemaVersion: 1
-assignments: []
+assignments:
+  - piece: open-weights-on-my-laptop
+    destination: dev
+    creation: draft
+    updates: review
+    overrides:
+      tags: [ai, llm, opensource, macos]
+  - piece: open-weights-on-my-laptop
+    destination: medium
+    creation: manual
+    updates: review
+  - piece: pi-tuned-inkling-on-my-laptop
+    destination: dev
+    creation: draft
+    updates: review
+    overrides:
+      tags: [ai, llm, opensource, agents]
+  - piece: pi-tuned-inkling-on-my-laptop
+    destination: medium
+    creation: manual
+    updates: review

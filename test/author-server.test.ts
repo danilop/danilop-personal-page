@@ -51,6 +51,10 @@ async function minimalLibrary(dir: string) {
     path.join(dir, "publishing/links.yaml"),
     "schemaVersion: 1\nremoved: {}\nlinks: {}\n",
   );
+  await fs.writeFile(
+    path.join(dir, "publishing/distribution.yaml"),
+    "schemaVersion: 1\nassignments: []\n",
+  );
   const leadDir = path.join(dir, "content/pieces/lead-fixture");
   await fs.mkdir(leadDir);
   await fs.writeFile(
