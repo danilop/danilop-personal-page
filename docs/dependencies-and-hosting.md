@@ -1,5 +1,25 @@
 # Dependencies and deployment
 
+## Dependency refresh — 2026-12-02
+
+npm dependencies in both manifests moved to their latest releases, including
+Astro 7.4.14, ESLint 10.16.0, D2 0.3.0, Playwright 1.65.2, sharp 0.35.6, the AWS SDK
+clients 3.1183.0 and, in the prototype, Vite 8.4.1. Three stay behind on purpose:
+
+- **TypeScript 6.0**: TypeScript 7 is out, but typescript-eslint 8.74 supports
+  TypeScript below 6.1 only.
+- **Puppeteer 25.19.0**: Puppeteer 26 is out, but `@mermaid-js/mermaid-cli` 12.2.0
+  (the latest) requires Puppeteer 25. The install-script allowlist approves
+  `puppeteer@25.19.0`.
+- **`@litert-lm/core` 0.19.0**: 0.20.0 is out, but it runs the deployed on-device
+  assistant and moves only after `npm run assistant:eval` passes with the real model
+  in Chrome, as on 2026-11-20.
+
+The unused Amplify SDK, kept until this refresh because removing it changes the
+lockfile and therefore every rendition recipe, leaves `package.json` and Knip's
+ignore list. Assets were prepared again for the new lockfile, and every rendition
+kept its bytes. Python requirements were not re-resolved in this refresh.
+
 ## Dependency and runtime refresh — 2026-11-20
 
 The runtime moved from Node 24.21.0 to **Node 26.13.1**, the Active LTS line
