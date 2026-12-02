@@ -79,11 +79,11 @@ be retrieved into a local command. See [local usage](local-authoring.md#export-a
 
 ## Provider feasibility
 
-| Destination | Initial adapter | Update behavior |
-| --- | --- | --- |
-| DEV / Forem | API-backed delivery | Create and update the same remote article by ID; API supports Markdown and canonical URLs |
-| Medium | Assisted import/export | Prepare content and a revision diff for manual application; automatic synchronization is not promised |
-| Future destinations | Registered capability-based adapter | Enable only operations supported by the provider and connected account |
+| Destination         | Initial adapter                     | Update behavior                                                                                       |
+| ------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| DEV / Forem         | API-backed delivery                 | Create and update the same remote article by ID; API supports Markdown and canonical URLs             |
+| Medium              | Assisted import/export              | Prepare content and a revision diff for manual application; automatic synchronization is not promised |
+| Future destinations | Registered capability-based adapter | Enable only operations supported by the provider and connected account                                |
 
 DEV exposes `POST /api/articles` and `PUT /api/articles/{id}` with author API-key
 authentication. Its format includes a canonical URL, a maximum of four tags, and
@@ -105,19 +105,41 @@ remote story URL. Manual completion records the applied source revision; it is
 reported as author-confirmed rather than API-verified.
 [Medium importing](https://help.medium.com/hc/en-us/articles/214550207-Importing-a-post-to-Medium).
 
-Known gaps before the first Medium import (review of 2 December 2026, not yet
-checked in a real import):
+### Medium import page — implemented 2 December 2026, first import pending
 
-- The live page serves charts and diagrams as SVG, which Medium does not support,
-  so imported figures need replacing with the PNGs in the Medium export bundle.
-- Medium has no tables. Markdown tables in the export arrive as plain text; until
-  the Medium profile renders them as images, replace them by hand or link to the
-  original.
-- Import builds the story from the live page, so the opening attribution line is
-  not present; paste it at the top. Check whether Medium's importer adds its own
-  attribution footer, and keep only one.
-- `article-online.md` is Markdown, which Medium's editor does not paste as
-  formatted text; the import is the main route and the bundle supplies the media.
+Importing the canonical article page would bring SVG figures, which Medium does
+not support, and HTML tables, which Medium does not have. Instead, each build
+writes an unlisted import page for every `medium-assisted` assignment at
+`/import/medium/<slug>/`. It holds the Medium copy as plain HTML: the title, the
+opening attribution line, charts and diagrams as PNGs, and tables as PNGs. Medium's
+**Import a story** fetches that page and re-hosts its images itself, so nothing
+is pasted or uploaded by hand. The page carries `noindex, nofollow` and a canonical
+link to the original article, has no search-index marker, and is not in the
+sitemap, RSS feed or listings.
+
+Medium sets the story's canonical link to the URL it imports, so after the import
+set the canonical link to the original article in the story's advanced settings,
+and keep only one attribution if Medium adds its own footer. Both steps are
+checked on the first real import.
+
+Tables become images only for the Medium profile; DEV keeps Markdown tables.
+Each table is rendered by `core/table-image.ts`:
+
+- Inter, the font of the site's charts, with tabular figures in numeric cells;
+- a fixed width of about 1,360 px, twice Medium's 680 px column, so text stays
+  sharp and every table shows at the same size (about 15 px text on screen);
+- a bold header row on a light grey band, thin horizontal rules, no vertical
+  lines, Markdown alignment kept, and long cells wrapped within their column;
+- alternative text that carries every cell in a fixed order:
+  `Table with N rows. Columns: A; B; C. Row label: B = value; C = value.` Two-column
+  tables omit the column name: `Row label: value.`
+
+Rasterizing text depends on the machine's fonts, so cross-post PNGs (converted
+charts, diagrams, figures and tables) are pinned by recipe like the website's
+SVGs: release and CI builds reuse the PNG prepared on the author's Mac. Only the
+website's SVG renditions record the block recipe itself; a cross-post PNG records
+its own recipe. Without this, CI rebuilt different PNG bytes on Linux and the
+release of 2 December failed before deployment.
 
 ## Configuration and contract
 

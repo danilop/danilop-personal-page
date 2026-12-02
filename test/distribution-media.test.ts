@@ -14,6 +14,7 @@ import {
   type Payload,
 } from "../core/distribution";
 import {
+  digestAsset,
   emptyAssetManifest,
   readAssetManifest,
   writeAssetManifest,
@@ -482,8 +483,52 @@ test("preparing a cross-post never pins its PNG over the website's SVG recipe", 
   );
   assert.match(exported.payload.body_markdown, /\.png\)/);
   const recipes = Object.values((await readAssetManifest(root))!.recipes);
-  assert.deepEqual(
-    recipes.filter((name) => !name.endsWith(".svg")),
-    [],
+  // Only the PNG's own recipe: the chart's SVG recipe must not point at it.
+  assert.equal(recipes.length, 1);
+});
+
+test("release builds reuse the PNG prepared on the author's machine instead of rasterizing again", async (t) => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "notes-pinned-png-"));
+  const before = process.cwd();
+  t.after(async () => {
+    process.chdir(before);
+    await fs.rm(temp, { recursive: true, force: true });
+  });
+  process.chdir(temp);
+  await fs.mkdir("publishing");
+  await fs.writeFile(
+    "publishing/media.json",
+    JSON.stringify({
+      schemaVersion: 1,
+      baseUrl: "https://media.example.invalid",
+      cacheSeconds: 300,
+    }),
   );
+  const prepared = await sharp({
+    create: { width: 4, height: 2, channels: 3, background: "#123456" },
+  })
+    .png()
+    .toBuffer();
+  const sha = digestAsset(prepared),
+    name = sha + ".png";
+  const manifest = emptyAssetManifest();
+  manifest.outputs[name] = {
+    sha256: sha,
+    bytes: prepared.length,
+    contentType: "image/png",
+    key: "media/" + name,
+  };
+  manifest.recipes["f".repeat(64)] = name;
+  await writeAssetManifest(temp, manifest);
+  await fs.mkdir(".asset-cache");
+  await fs.writeFile(path.join(".asset-cache", name), prepared);
+  const assets = new PortableAssets(
+    mediaPolicySchema.parse({}),
+    [],
+    path.join(temp, "media"),
+  );
+  const url = await assets.emitPinned("f".repeat(64), async () => {
+    throw Error("must not rasterize again");
+  });
+  assert.equal(path.basename(url), name);
 });

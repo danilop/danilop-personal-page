@@ -4,8 +4,10 @@ import sharp from "sharp";
 import path from "node:path";
 import { z } from "zod";
 import { load } from "cheerio";
-import { Assets, escape as e, safeUrl } from "./assets";
+import { Assets, escape as e, hash, safeUrl } from "./assets";
+import { pinnedRecipeBytes, recordRecipe } from "./asset-build";
 import type { Piece } from "./model";
+import { tableAlt, tableImage, type TableCell } from "./table-image";
 import { registry, publicEmbed } from "../renderers/static";
 import { Registry, type Request } from "../renderers/registry";
 
@@ -142,19 +144,13 @@ export class PortableAssets extends Assets {
       });
       input = Buffer.from(svg.xml());
     }
-    const image = sharp(input, { density: 144, limitInputPixels: 40_000_000 });
-    const metadata = await image.metadata();
-    if ((metadata.pages ?? 1) > 1)
-      throw Error(
-        "Animated/multipage images require an authored static export",
-      );
-    const png = await image
-      .rotate()
-      .resize({ width: this.policy.imageWidth, withoutEnlargement: true })
-      .flatten({ background: "#ffffff" })
-      .png()
-      .toBuffer();
-    const url = await this.record(png, ".png");
+    const source = input;
+    const url = await this.emitPinned(
+      hash(
+        JSON.stringify({ png: hash(source), width: this.policy.imageWidth }),
+      ),
+      () => this.rasterize(source),
+    );
     if (!this.review.some((item) => item.action === "png" && item.url === url))
       this.review.push({
         action: "png",
@@ -162,6 +158,30 @@ export class PortableAssets extends Assets {
         url,
         detail: `PNG, white background, maximum width ${this.policy.imageWidth}px; identity follows output bytes.`,
       });
+    return url;
+  }
+  async rasterize(input: Buffer) {
+    const image = sharp(input, { density: 144, limitInputPixels: 40_000_000 });
+    const metadata = await image.metadata();
+    if ((metadata.pages ?? 1) > 1)
+      throw Error(
+        "Animated/multipage images require an authored static export",
+      );
+    return image
+      .rotate()
+      .resize({ width: this.policy.imageWidth, withoutEnlargement: true })
+      .flatten({ background: "#ffffff" })
+      .png()
+      .toBuffer();
+  }
+  /**
+   * Rasterizing text depends on the machine's fonts, so release builds reuse the
+   * PNG prepared on the author's machine, as the website does for its SVGs.
+   */
+  async emitPinned(recipe: string, render: () => Promise<Buffer>) {
+    const png = (await pinnedRecipeBytes(recipe)) ?? (await render());
+    const url = await this.record(png, ".png");
+    await recordRecipe(recipe, path.basename(url));
     return url;
   }
 }
@@ -324,6 +344,54 @@ async function localDownload(r: Request) {
   )
     return undefined;
   return r.assets.copy(r.owner, r.block.source.path);
+}
+
+/**
+ * Medium has no tables, so its copies show each table as an image whose alt text
+ * carries the full content. Other destinations keep real tables.
+ */
+export async function portableTables(
+  html: string,
+  profile: MediaProfile,
+  assets: PortableAssets,
+  review: MediaReview[],
+) {
+  if (profile.id !== "medium-assisted") return html;
+  const $ = load(html, {}, false);
+  for (const element of $("table").toArray()) {
+    const rows: TableCell[][] = $(element)
+      .find("tr")
+      .toArray()
+      .map((tr) =>
+        $(tr)
+          .children("th,td")
+          .toArray()
+          .map((cell) => ({
+            text: $(cell).text().replace(/\s+/g, " ").trim(),
+            header: cell.tagName === "th",
+            align:
+              $(cell).attr("align") ??
+              /text-align:\s*(\w+)/.exec($(cell).attr("style") ?? "")?.[1] ??
+              "left",
+          })),
+      );
+    if (!rows.length) continue;
+    const url = await assets.emitPinned(
+      hash(JSON.stringify({ table: rows, width: assets.policy.imageWidth })),
+      async () => assets.rasterize(await tableImage(rows)),
+    );
+    review.push({
+      action: "png",
+      source: "table",
+      url,
+      detail:
+        "Table rendered as an image for Medium; its alternative text holds every cell.",
+    });
+    $(element).replaceWith(
+      `<p><img src="${e(url)}" alt="${e(tableAlt(rows))}"/></p>`,
+    );
+  }
+  return $.html();
 }
 
 /** Retain figure destinations in the canonical site; platform heading rules differ. */

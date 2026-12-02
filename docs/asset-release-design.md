@@ -11,8 +11,9 @@ No second media domain or asset distribution is required.
 `publishing/media-assets.json` is the tracked inventory. Each logical source and
 public rendition has a SHA-256, byte size, MIME type and immutable storage key.
 Content, image selection, alt text, captions and publication settings stay in Git.
-Generated social cards and rendered chart and diagram SVGs (Vega-Lite, Mermaid
-and D2 blocks) also have committed recipe identities and byte checksums. A recipe
+Generated social cards, rendered chart and diagram SVGs (Vega-Lite, Mermaid
+and D2 blocks) and cross-post PNGs (converted figures and Medium table images)
+also have committed recipe identities and byte checksums. A recipe
 hashes the block source, its data, render options, target, renderer and
 `package-lock.json`. Release and CI builds reuse the prepared bytes, from
 `.asset-cache/` or the public CDN, instead of rendering again: renderers lay text

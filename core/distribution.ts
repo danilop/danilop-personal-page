@@ -10,6 +10,9 @@ import rehypeParse from "rehype-parse";
 import rehypeRemark from "rehype-remark";
 import remarkStringify from "remark-stringify";
 import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
 import { hash } from "./assets";
 import {
@@ -18,6 +21,7 @@ import {
   PortableAssets,
   portableRegistry,
   portableHtml,
+  portableTables,
   type MediaProfiles,
   type MediaReview,
 } from "./distribution-media";
@@ -232,6 +236,7 @@ export async function exportPublication(
       assets,
       portableRegistry(exportedPiece, profile, policy, review, tokens),
     );
+    const html = await portableTables(rendered.html, profile, assets, review);
     for (const url of assets.emitted.keys())
       assetUrls.set(url, mediaUrl("media:" + url.slice(1)));
     body = String(
@@ -240,9 +245,7 @@ export async function exportPublication(
         .use(rehypeRemark)
         .use(remarkGfm)
         .use(remarkStringify)
-        .process(
-          portableHtml(rendered.html, canonical_url, origin, review, assetUrls),
-        ),
+        .process(portableHtml(html, canonical_url, origin, review, assetUrls)),
     );
     for (const [token, markdown] of tokens)
       body = body.replaceAll(token, markdown);
@@ -312,6 +315,41 @@ function checkStored(remote: Remote, payload: Payload) {
       `DEV stored different ${wrong.join(", ")} for article ${remote.id}`,
     );
   return remote;
+}
+/**
+ * An unlisted page for Medium's "Import a story": the Medium copy as plain HTML,
+ * so Medium fetches and re-hosts its PNG images itself. Search engines are told
+ * not to index it and to treat the original article as canonical.
+ */
+export async function mediumImportPage(payload: Payload) {
+  const body = String(
+    await unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype)
+      .use(rehypeStringify)
+      .process(payload.body_markdown),
+  );
+  const text = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${text(payload.title)}</title>
+<meta name="description" content="${text(payload.description)}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${text(payload.canonical_url)}">
+</head>
+<body>
+<article>
+<h1>${text(payload.title)}</h1>
+${body}
+</article>
+</body>
+</html>
+`;
 }
 export function devAdapter(
   apiKey: string,

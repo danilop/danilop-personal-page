@@ -3,7 +3,11 @@ import { publicationOrder } from "../core/publication-time.mjs";
 import { asError } from "../core/errors";
 import { deployment, siteUrl } from "../core/deployment.mjs";
 import { deploymentHtml } from "../core/deployment-html";
-import { assignmentSchema, exportPublication } from "../core/distribution";
+import {
+  assignmentSchema,
+  exportPublication,
+  mediumImportPage,
+} from "../core/distribution";
 import { loadEditions } from "../core/editions";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -271,6 +275,14 @@ async function main() {
         );
         for (const [file, digest] of exported.dependencies)
           assets.dependencies.set(file, digest);
+        if (exported.profile === "medium-assisted") {
+          const dir = path.join(".generated/public/import/medium", piece.slug!);
+          await fs.mkdir(dir, { recursive: true });
+          await fs.writeFile(
+            path.join(dir, "index.html"),
+            await mediumImportPage(exported.payload),
+          );
+        }
       } catch (error) {
         distributionReview.push({
           piece: piece.id,
