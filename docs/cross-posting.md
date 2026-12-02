@@ -133,14 +133,17 @@ First real import, Bonsai article, 2 December 2026 (verified in Medium):
    ordinary paragraphs ("Figure 1. …"), which read well.
 3. Medium dropped the italic attribution paragraph. Typed below the title, Medium
    styles the line as the story's subtitle; link "danilop.net" to the article with
-   the toolbar's link button (the keyboard shortcut did not apply it).
+   the toolbar's link button (the keyboard shortcut did not apply it). Make the
+   whole line italic, as on DEV.
 4. Medium appended a separator and "Originally published at https://www.danilop.net"
    linking to the import URL; delete both.
 5. Extra space appeared after headings. The import page's HTML had line breaks
    between blocks, which Medium seems to turn into empty paragraphs; since
    2 December the page has no whitespace between block elements (to confirm on
    the next import).
-6. Set the canonical link as above, then publish from Medium and record the copy
+6. Add one drop cap, on the first body paragraph only (Danilo's choice,
+   2 December 2026): section headings already mark the breaks.
+7. Set the canonical link as above, then publish from Medium and record the copy
    with `npm run distribute -- --apply --reviewed --piece ID --destination medium
 --complete-manual <story URL>`.
 
