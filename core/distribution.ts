@@ -331,7 +331,13 @@ export async function mediumImportPage(payload: Payload) {
       .use(remarkRehype)
       .use(rehypeStringify)
       .process(payload.body_markdown),
-  );
+  )
+    // Medium's importer turns line breaks between blocks into empty paragraphs,
+    // which show as extra space after headings.
+    .replace(
+      /(<\/(?:h[1-6]|p|ul|ol|li|blockquote|pre|table|figure)>|<hr>)\s+(?=<)/g,
+      "$1",
+    );
   const text = (value: string) =>
     value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   return `<!doctype html>
