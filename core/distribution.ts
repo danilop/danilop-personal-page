@@ -131,6 +131,19 @@ export function payloadHash(payload: Payload) {
     }),
   );
 }
+/** DEV accepts at most four tags of lowercase letters and digits. */
+function destinationTags(tags: string[], profile: string) {
+  const unique = [...new Set(tags)];
+  if (profile !== "dev") return unique;
+  if (unique.length > 4)
+    throw Error("DEV supports four tags; specify destination overrides");
+  const bad = unique.filter((t) => !/^[a-z0-9]{1,30}$/.test(t));
+  if (bad.length)
+    throw Error(
+      `DEV tags must be lowercase letters and digits: ${bad.join(", ")}`,
+    );
+  return unique;
+}
 function validateExportSource(piece: Piece, previewDraft = false) {
   if (
     !allowed(piece, "standalone") &&
@@ -248,9 +261,7 @@ export async function exportPublication(
     (_, p) => `](${new URL("/" + p, origin).href})`,
   );
   body = `${attribution(canonical_url)}\n\n${body.trim()}\n`;
-  const tags = a.overrides.tags ?? piece.tags;
-  if (tags.length > 4 && profile.id === "dev")
-    throw Error("DEV supports four tags; specify destination overrides");
+  const tags = destinationTags(a.overrides.tags ?? piece.tags, profile.id);
   const payload = {
     title: a.overrides.title ?? piece.title,
     description: a.overrides.summary ?? piece.summary,
@@ -277,6 +288,31 @@ export async function exportPublication(
     })),
   };
 }
+/** An HTTP failure that proves the request was not applied, so a retry cannot duplicate it. */
+class RejectedRequest extends Error {}
+const DEV_TAG = /^[a-z0-9]{1,30}$/;
+function checkStored(remote: Remote, payload: Payload) {
+  const wanted = {
+    title: payload.title,
+    canonical_url: payload.canonical_url,
+    tags: [...payload.tags].sort().join(","),
+    published: payload.published,
+  };
+  const stored = {
+    title: remote.payload.title,
+    canonical_url: remote.payload.canonical_url,
+    tags: [...remote.payload.tags].sort().join(","),
+    published: remote.payload.published,
+  };
+  const wrong = (Object.keys(wanted) as (keyof typeof wanted)[]).filter(
+    (k) => wanted[k] !== stored[k],
+  );
+  if (wrong.length)
+    throw Error(
+      `DEV stored different ${wrong.join(", ")} for article ${remote.id}`,
+    );
+  return remote;
+}
 export function devAdapter(
   apiKey: string,
   account: string,
@@ -295,57 +331,79 @@ export function devAdapter(
         signal: AbortSignal.timeout(30000),
       });
       if (response.ok) return response.json();
+      const status = response.status;
       if (
         method !== "POST" &&
-        (response.status === 429 || response.status >= 500) &&
+        (status === 429 || status >= 500) &&
         attempt < 2
       ) {
+        // DEV asks for up to 30 seconds between article updates.
         const seconds = Math.min(
-          8,
+          60,
           Number(response.headers.get("retry-after")) || 2 ** attempt,
         );
         await new Promise((r) => setTimeout(r, seconds * 1000));
         continue;
       }
-      throw Error(`DEV ${method} failed (${response.status})`);
+      const reason = await response
+        .json()
+        .then((b: { error?: unknown }) => String(b?.error ?? "").slice(0, 300))
+        .catch(() => "");
+      const message = `DEV ${method} failed (${status})${reason ? ": " + reason : ""}`;
+      throw status >= 400 && status < 500 && status !== 408 && status !== 429
+        ? new RejectedRequest(message)
+        : Error(message);
     }
     throw Error("DEV retries exhausted");
   };
+  // Only the author's own inventory includes drafts: GET /articles/{id} serves
+  // published articles only, so every read goes through /articles/me/all.
+  const inventory = async () => {
+    const all: Remote[] = [];
+    for (let page = 1; page <= 100; page++) {
+      const records = await send(
+        "GET",
+        `/articles/me/all?per_page=100&page=${page}`,
+      );
+      if (!Array.isArray(records)) throw Error("Invalid DEV inventory");
+      for (const raw of records) {
+        if (raw.user?.username && raw.user.username !== account)
+          throw Error("Remote article belongs to another account");
+        all.push(normalizeRemote(raw));
+      }
+      if (records.length < 100) return all;
+    }
+    throw Error("DEV inventory exceeded page limit");
+  };
   const read = async (id: number) => {
-    const raw = await send("GET", "/articles/" + id);
-    if (raw.user?.username !== account)
-      throw Error("Remote article belongs to another account");
-    return normalizeRemote(raw);
+    const found = (await inventory()).find((r) => r.id === id);
+    if (!found) throw Error(`DEV article ${id} is not in this account`);
+    return found;
+  };
+  const article = (payload: Payload) => {
+    const bad = payload.tags.filter((t) => !DEV_TAG.test(t));
+    if (bad.length)
+      throw Error(
+        `DEV tags must be lowercase letters and digits: ${bad.join(", ")}`,
+      );
+    return { article: { ...payload, tags: payload.tags } };
   };
   return {
     id: "dev",
     capabilities: { create: true, update: true, read: true },
     read,
     async find(canonical) {
-      const found: Remote[] = [];
-      for (let page = 1; page <= 100; page++) {
-        const records = await send(
-          "GET",
-          `/articles/me/all?per_page=100&page=${page}`,
-        );
-        if (!Array.isArray(records)) throw Error("Invalid DEV inventory");
-        for (const raw of records)
-          if (raw.canonical_url === canonical) found.push(await read(raw.id));
-        if (records.length < 100) return found;
-      }
-      throw Error("DEV inventory exceeded page limit");
+      return (await inventory()).filter(
+        (r) => r.payload.canonical_url === canonical,
+      );
     },
     async create(payload) {
-      const result = await send("POST", "/articles", {
-        article: { ...payload, tags: payload.tags.join(",") },
-      });
-      return read(result.id);
+      const result = await send("POST", "/articles", article(payload));
+      return checkStored(await read(result.id), payload);
     },
     async update(id, payload) {
-      await send("PUT", "/articles/" + id, {
-        article: { ...payload, tags: payload.tags.join(",") },
-      });
-      return read(id);
+      await send("PUT", "/articles/" + id, article(payload));
+      return checkStored(await read(id), payload);
     },
   };
 }
@@ -365,6 +423,12 @@ export const mediumAdapter: Destination = {
     throw Error("Apply the reviewed revision in Medium");
   },
 };
+/** A definite rejection created nothing, so the next attempt may create again. */
+function failedEntry(entry: Delivery, error: unknown): Delivery {
+  const next: Delivery = { ...entry, status: "failed", error: String(error) };
+  if (error instanceof RejectedRequest) delete next.intent;
+  return next;
+}
 export async function syncCopy(
   adapter: Destination,
   payload: Payload,
@@ -441,7 +505,7 @@ export async function syncCopy(
       verification: "api",
     });
   } catch (error) {
-    await persist({ ...entry, status: "failed", error: String(error) });
+    await persist(failedEntry(entry, error));
     throw error;
   }
   async function reconcileRemote(): Promise<Delivery | undefined> {

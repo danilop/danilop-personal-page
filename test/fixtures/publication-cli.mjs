@@ -64,6 +64,7 @@ for (const [moduleName, clientName] of [
     },
   });
 }
+let exists = config.args.includes("--adopt");
 let remote = {
   id: 42,
   url: "https://dev.to/fixture/article",
@@ -83,12 +84,19 @@ globalThis.fetch = async (input, options = {}) => {
       { headers: { "cache-control": "no-store" } },
     );
   if (options.method === "HEAD") return new Response("", { status: 200 });
-  if (url.includes("/articles/me/all")) return Response.json([]);
+  // Like DEV, drafts appear only in the author's own inventory, and
+  // GET /articles/{id} serves published articles only.
+  if (url.includes("/articles/me/all"))
+    return Response.json(exists ? [remote] : []);
   if (url === "https://dev.to/api/articles" || options.method === "PUT") {
     remote = { ...remote, ...JSON.parse(options.body).article };
+    exists = true;
     return Response.json(remote);
   }
-  if (url === "https://dev.to/api/articles/42") return Response.json(remote);
+  if (url === "https://dev.to/api/articles/42")
+    return remote.published
+      ? Response.json(remote)
+      : Response.json({ error: "not found" }, { status: 404 });
   throw Error("Unmocked request " + url);
 };
 process.argv = [process.execPath, config.script, ...config.args];

@@ -68,7 +68,8 @@ configured at the time of this review.
 
 **Storing the key does not start publishing.** No current GitHub workflow reads
 it. The website/short-link workflow cannot deliver external articles, and the
-CLI rejects delivery under GitHub Actions. No article is enrolled. The existing environment secret can remain unused until a separate manual
+CLI rejects delivery under GitHub Actions. Two articles are enrolled, but no DEV
+key is stored locally yet. The existing environment secret can remain unused until a separate manual
 GitHub delivery workflow and durable state access are explicitly configured.
 
 Before delivery, verify the authenticated username using `GET /api/users/me`,

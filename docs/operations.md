@@ -159,7 +159,8 @@ provider. GitHub jobs never deliver third-party articles. A future protected man
 GitHub delivery workflow remains a separate configuration task. Keep Leanpub local until a real book needs it; public embeds
 and Medium's assisted workflow require no publishing credentials here.
 
-No article is enrolled initially. Add an explicit assignment to
+Enrolments live in `publishing/distribution.yaml` (the two Inkling articles since
+2 December 2026). Add an explicit assignment to
 `publishing/distribution.yaml` and a destination/account to `destinations.yaml`.
 Run `npm run distribute` to generate online/portable articles, a payload, a ZIP
 with referenced assets and the previous body under

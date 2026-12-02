@@ -1,8 +1,10 @@
 # Cross-posting adapters
 
 Status: adapters and media export implemented. Third-party creation and updates
-are manual; no article is enrolled or remotely published. Provider capabilities
-were checked against official documentation on 2026-09-15.
+are manual. On 2 December 2026 the two Inkling articles were enrolled for DEV
+(drafts) and Medium (assisted import); nothing has been sent yet. Provider
+capabilities were checked against official documentation on 2026-09-15, and the
+DEV adapter against the current Forem source on 2 December 2026.
 
 The [product design](product-design.md#cross-posting-and-updates) defines the
 experience. Delivery adapters remain separate from rendering plugins and themes.
@@ -54,8 +56,24 @@ online assets must be released and verified before provider use. CLI delivery
 checks both image URLs and bundled downloads after the exact source deployment.
 
 The DEV adapter has local draft/update/remote-ID fixture coverage, but real-account
-creation, rendering and authentication remain unverified. No article is enrolled
-initially. GitHub website workflows do not consume the stored `DEV_API_KEY`.
+creation, rendering and authentication remain unverified until the first draft
+run. A review before that run (2 December 2026) changed the adapter:
+
+- Every read goes through the author's own inventory, `GET /api/articles/me/all`.
+  `GET /api/articles/{id}` serves published articles only, so reading a new draft
+  there failed and left the copy impossible to adopt.
+- Tags are sent as an array, which current Forem accepts; a comma-separated string
+  can be dropped. Exports reject more than four tags or any tag that is not
+  lowercase letters and digits (at most 30 characters).
+- After each create or update, the stored title, canonical URL, tags and
+  publication state must match what was sent, or the run fails instead of
+  recording the copy as current.
+- A definite rejection (HTTP 4xx other than 408 or 429) clears the create intent,
+  because nothing was created; timeouts and server errors keep it, so the next
+  run reconciles by canonical URL first. Error messages include DEV's reason.
+- Updates honour DEV's `Retry-After` up to 60 seconds; creates are never retried.
+
+GitHub website workflows do not consume the stored `DEV_API_KEY`.
 Local API delivery still needs a separately injected key; GitHub secrets cannot
 be retrieved into a local command. See [local usage](local-authoring.md#export-an-external-copy).
 
@@ -86,6 +104,20 @@ source changes. Prepare subsequent revisions for the editor, retaining the same
 remote story URL. Manual completion records the applied source revision; it is
 reported as author-confirmed rather than API-verified.
 [Medium importing](https://help.medium.com/hc/en-us/articles/214550207-Importing-a-post-to-Medium).
+
+Known gaps before the first Medium import (review of 2 December 2026, not yet
+checked in a real import):
+
+- The live page serves charts and diagrams as SVG, which Medium does not support,
+  so imported figures need replacing with the PNGs in the Medium export bundle.
+- Medium has no tables. Markdown tables in the export arrive as plain text; until
+  the Medium profile renders them as images, replace them by hand or link to the
+  original.
+- Import builds the story from the live page, so the opening attribution line is
+  not present; paste it at the top. Check whether Medium's importer adds its own
+  attribution footer, and keep only one.
+- `article-online.md` is Markdown, which Medium's editor does not paste as
+  formatted text; the import is the main route and the bundle supplies the media.
 
 ## Configuration and contract
 
@@ -268,5 +300,5 @@ copies as the same work and avoid duplicating them in the archive or homepage.
 - Medium export does not claim automatic publication or verified synchronization.
 
 Use fixtures/adapter conformance checks first, then an account-authorized draft
-integration check. No article is enrolled initially; account-authorized draft delivery remains a
+integration check. Two articles are enrolled; account-authorized draft delivery remains a
 separate verification step. Local tests do not establish remote account readiness.

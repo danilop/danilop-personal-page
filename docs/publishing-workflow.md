@@ -235,7 +235,8 @@ assignments:
 
 An assignment prepares the destination version and its media during builds. It
 never sends anything. The editor’s **Save export settings** can create this
-assignment for a saved standalone article; the list starts empty. `creation: published` requests a public first copy when you explicitly
+assignment for a saved standalone article; the list started empty, and the two
+Inkling articles were enrolled on 2 December 2026. `creation: published` requests a public first copy when you explicitly
 run delivery; `manual` selects assisted creation. `updates: paused` blocks delivery.
 
 After reviewing the export and deploying that exact commit, inject the provider
