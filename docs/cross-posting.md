@@ -124,6 +124,22 @@ after the import set it to the original article under the story's **More
 settings → Advanced Settings → Customize Canonical Link**, and keep only one
 attribution if Medium adds its own footer.
 
+First real import, Bonsai article, 2 December 2026 (verified in Medium):
+
+1. Medium caches what it fetched for a URL. After the page changed, a second
+   import of the same URL returned the cached original; adding a query string
+   (`?fresh=1`) made Medium fetch the import page again.
+2. Charts, diagrams and table images arrived as images; figure captions arrived as
+   ordinary paragraphs ("Figure 1. …"), which read well.
+3. Medium dropped the italic attribution paragraph. Typed below the title, Medium
+   styles the line as the story's subtitle; link "danilop.net" to the article with
+   the toolbar's link button (the keyboard shortcut did not apply it).
+4. Medium appended a separator and "Originally published at https://www.danilop.net"
+   linking to the import URL; delete both.
+5. Set the canonical link as above, then publish from Medium and record the copy
+   with `npm run distribute -- --apply --reviewed --piece ID --destination medium
+--complete-manual <story URL>`.
+
 Tables become images only for the Medium profile; DEV keeps Markdown tables.
 Each table is rendered by `core/table-image.ts`:
 
