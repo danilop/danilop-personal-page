@@ -1343,6 +1343,721 @@
         "generationSeconds": 3.7700784169719554,
         "path": "content/pieces/open-weights-on-my-laptop/assets/narration-9e6d11be50467584cc7ef1883010c7886bdd30c19b8c94f81f454b0839d32ce5.mp3"
       }
+    },
+    "pi-tuned-inkling-on-my-laptop:a5a945d955758ada": {
+      "pieceId": "pi-tuned-inkling-on-my-laptop",
+      "title": "Teaching Inkling 2 Mini to think less in Pi",
+      "speechHash": "d015d999de98ad3f136b1b779f32a2eb1ba0799fcab40d1d99583d9dbbebeea1",
+      "reviewHash": "5bb43f0f9b35871e78304b23c68df8e4c2203560b75003fb7b5c8d35f1ae20b1",
+      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "settings": {
+        "schemaVersion": 1,
+        "voice": "bm_george",
+        "pace": 1,
+        "profile": "kokoro-mlx-bf16-v1",
+        "pronunciations": {},
+        "adaptations": {
+          "merge": {
+            "treatment": "explanation",
+            "sourceHash": "8a1f84980c4fe0cb616ab19056321ba1596232adf043874640ecde1d7fae3dad",
+            "text": "The diagram shows the merge. The Optimized Quality pack, with 16-bit attention and 4-bit experts, is cloned with copy-on-write. The Pi adapter supplies two small matrices for each attention projection, and twice their product is added to each of the 96 attention matrices of the clone. The result is a merged pack of the same size, with the same draft head.",
+            "reason": "Reviewed against the saved diagram source and description."
+          },
+          "code-0d4737a244e986ba4b96a36e": {
+            "treatment": "skip",
+            "sourceHash": "0f9ec2d5e8ad45c48a6cc24e670831cfe1414744288502a6ad064d6913946419",
+            "text": "",
+            "reason": "Shell commands for the three steps the previous paragraph already describes; reading paths and flags aloud adds nothing."
+          },
+          "code-cfd7afc90b17e0d589222e62": {
+            "treatment": "skip",
+            "sourceHash": "f7dc2e599252177c87b408eed5d9e30c7baa127f38b4412e6c6b68df88879cb3",
+            "text": "",
+            "reason": "The serve command line; its settings are spoken in the settings table."
+          },
+          "inlineCode-772b3f7e6b5251bdacde5010": {
+            "treatment": "explanation",
+            "sourceHash": "dd7da82bf3d0f76937ac4cd9a5d276e06c6143e3d7f355393875f77ae8ede86a",
+            "text": "the API setting openai completions",
+            "reason": "JSON key and value spoken as a short phrase."
+          },
+          "code-e484f116bc36d1d6ebb9caad": {
+            "treatment": "skip",
+            "sourceHash": "abcda544f1d94516556bde9f142a6f391d0702a1f1234fcf32a328d498d2c08d",
+            "text": "",
+            "reason": "Pi's models.json entry; the surrounding prose says what it sets."
+          },
+          "inlineCode-28646c56326f34d31f09a090": {
+            "treatment": "explanation",
+            "sourceHash": "e7f8ba985f832dfd514c39fc55acc7b8199f26161fa83424615781cc05536f29",
+            "text": "a pi command that selects the adapted model, with thinking set to high",
+            "reason": "Command line spoken as what it does."
+          },
+          "local-setup": {
+            "treatment": "explanation",
+            "sourceHash": "95946d5c6833ad1a3841d93ae8065bbe1bd90a8d65434532143630d26de1645c",
+            "text": "The diagram shows the test setup on the MacBook Pro. The Pi coding agent, thinking at high effort, reads, edits and runs tests in a fresh task folder. It sends chat requests and tool calls to the MTPLX server, which loads one of the three Inkling packs, between 17 and 20 gigabytes, when it starts.",
+            "reason": "Reviewed against the saved diagram source and description."
+          },
+          "table-6bb48db933e919e72d98fa54": {
+            "treatment": "explanation",
+            "sourceHash": "5c528f44c3a1d60238a2cb4fe8b7097b0e178c44fe4a877cfa1bff0924343503",
+            "text": "The table compares the three builds. All three keep the official 4-bit experts and the official draft head. The Speed pack stores attention and the output head in 8 bits and downloads as 17.2 gigabytes. The Quality pack keeps the official 16-bit attention and output head and downloads as 20.2 gigabytes. The third build is the Quality pack with the adapter merged into its attention weights, built locally in 18 seconds.",
+            "reason": "Reviewed against the saved table; every row is spoken."
+          },
+          "table-621fa352f8af0510be0b8a67": {
+            "treatment": "explanation",
+            "sourceHash": "0ab320420fe8c0b61e9b8f76164c8caebcacee8b71c5b129072b6d9003182ea1",
+            "text": "The table lists the test settings. Everything ran on a MacBook Pro with an M5 Pro chip and 48 gigabytes of memory, with my usual apps open, on MTPLX 2.13.3 with multi-token prediction at depth three, one model at a time. Sampling used temperature one, with no top-p or top-k cut-off. Pi 1.7.0 ran at high reasoning effort with my own instructions file and two MTPLX extensions, the same for every build. The coding test was three tasks, four runs each, for each of the three builds, 36 runs in all, with a 15-minute limit and the order of the builds reversed in the second round. The speed test used a short question and an 11,000-token log, and the tool-call test sent 40 identical requests to each build.",
+            "reason": "Reviewed against the saved table; every row is spoken."
+          },
+          "model-speed": {
+            "treatment": "explanation",
+            "sourceHash": "67c6eddfa807a538deff4502e260daaab1cd0a800a11192f2b837afb9bd75529",
+            "text": "The chart shows median writing speed. On the short question, the Speed pack writes 49 tokens a second, the Quality pack 38 and the Quality pack with the adapter 41. On the long log, the figures are 72, 61 and 58.",
+            "reason": "Reviewed against the chart data and description."
+          },
+          "table-5245be199a6c93e874cd8f6a": {
+            "treatment": "explanation",
+            "sourceHash": "bf71e9aa082f02f05f1ede474b1a8490a344dad239abd3dfdd7051d4add8d3b2",
+            "text": "The table adds the spread of the runs and the tokens produced per pass. On the short question, all three builds produce about two tokens per pass. On the long log, the two packs without the adapter produce about 3.3 and the adapted pack about 3.1, with overlapping ranges.",
+            "reason": "Reviewed against the saved table; the speeds are already spoken with the chart, so only the new columns are summarised."
+          },
+          "pi-time": {
+            "treatment": "explanation",
+            "sourceHash": "9b85899656e1becb9b71de3ca8ecca16a1c22a81cf6e9166f452bf0ff51e405b",
+            "text": "The chart shows the median time Pi took on each task, with a line from the fastest to the slowest run. Creating the tool took the Speed pack about two minutes, the Quality pack about two and a half and the adapted pack just over one, although its slowest run took five minutes. Fixing the bugs took between 22 and 27 seconds for all three, and the review between 48 seconds and 72.",
+            "reason": "Reviewed against the chart data and description."
+          },
+          "table-ae9851d5ec6133df33a3ad6c": {
+            "treatment": "explanation",
+            "sourceHash": "b267026c91cf05e51e2f4f3a4e92a04e71edce63747f4656e467fa32afb71f37",
+            "text": "The table gives the results of each task. Every build passed all four runs of every task. The hidden discount check passed in one fix run of the Speed pack, one of the Quality pack and none of the adapted pack. It also lists the median times and ranges from the chart.",
+            "reason": "Reviewed against the saved table; times are spoken with the chart."
+          },
+          "table-fbb6f6c0ca472ed49ed46359": {
+            "treatment": "explanation",
+            "sourceHash": "409d2b2120cb942277ff1e2d2d05de19fed329a268e7e1ef7b8582f706cae7d8",
+            "text": "The table gives the median tool calls and tokens for each task. On the create task, the adapted pack made four or five tool calls against six or seven for the others, and wrote about 3,300 tokens against about 7,000, with under 700 of reasoning against more than 3,000. On the fix and review tasks, the tool calls were nearly the same, and the adapted pack wrote the fewest tokens.",
+            "reason": "Reviewed against the saved table; rounded for listening."
+          },
+          "pi-tokens": {
+            "treatment": "explanation",
+            "sourceHash": "715856df541c5b4094ce55ebda3b35bf85e2bb361693874e33c113a36e93946b",
+            "text": "The chart shows the tokens written over all 12 runs of each build, split into reasoning and visible answers with tool calls. The Speed pack wrote about 24,000 reasoning tokens and 22,000 others. The Quality pack wrote about 28,000 and 22,000. With the adapter, it wrote about 17,000 and 19,000.",
+            "reason": "Reviewed against the chart data and description."
+          },
+          "tool-calls": {
+            "treatment": "explanation",
+            "sourceHash": "b34435333b335c5dad3e2c763cf4e57a07bbb4dcb8a519f1f9276fe33e9f2de9",
+            "text": "The chart shows the replies to 40 identical requests for two calls to a tool named read file. The Speed pack got 19 right and wrote the other 21 as text. The Quality pack got 13 right and wrote 27 as text. With the adapter, 36 were right and four failed in other ways.",
+            "reason": "Reviewed against the chart data and description."
+          },
+          "table-791166c4d520579e0469d3e3": {
+            "treatment": "explanation",
+            "sourceHash": "59ccc0181ffa73f592e6d424d718c1c6bbb6aa397aa14bfc7acec5d655bef192",
+            "text": "The table splits the correct replies by request type. The Speed pack got 10 of 20 streamed requests right and 9 of 20 complete ones. The Quality pack got 7 and 6, and the adapted pack 19 and 17.",
+            "reason": "Reviewed against the saved table; every row is spoken."
+          }
+        }
+      },
+      "segments": [
+        {
+          "kind": "title",
+          "text": "Teaching Inkling 2 Mini to think less in Pi",
+          "pause": 0.55
+        },
+        {
+          "kind": "subtitle",
+          "text": "A small adapter, trained with reinforcement learning for the Pi coding agent, made Inkling 2 Mini reason less and finish the largest task in about half the time on my MacBook Pro. It also handled a tool name it had never seen far better, for 3 GB more memory.",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "A week ago I switched my local coding to Inkling 2 Mini, the open-weight model from Thinking Machines. It runs on my MacBook Pro through MTPLX, a Mac app that serves local models, and drives the Pi coding agent, an open source agent that works in the terminal. On 30 November an adapter appeared on Hugging Face that targets exactly that pairing. Inkling-2-Mini-pi-adapted, published under the harness-hub account, is a small set of weights trained with reinforcement learning to make Inkling a better model behind Pi.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Its model card makes a specific claim. On Terminal-Bench 2.1, a benchmark of real command-line tasks, the adapter solves about as many tasks as the base model when time is generous. On the tasks both solve, it needs about a fifth fewer tool calls and more than a third fewer output tokens. SWE-bench Pro shows a third fewer tool calls. Under a one-hour limit per task, finishing sooner turns into more solved tasks, from about 44% to 57% on average. The authors measured all of this on data-centre GPUs. I wanted to know how much of it survives on a laptop, in the runtime I already use.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "In 36 agent runs and two smaller tests, Inkling solved the same tasks with or without the adapter. With it, the model wrote far less reasoning before acting, and on the largest task its median time fell by half. It also fixed most of the tool-call errors I found last week. The costs are 3 GB more memory and a merge that I had to do myself.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "What the adapter is",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "The adapter is a 53 MB patch for a model of about 20 GB, much like a diff applied to the weights. Technically it is a LoRA, short for low-rank adaptation, a method published by Microsoft researchers in 2021. Training leaves the original weights frozen. For each matrix it adapts, it learns two thin matrices instead, one tall and one wide, and adds their product to the original. That product has the full size of the matrix, but it can move it in only a few independent directions, 32 for this adapter, while each attention matrix is more than a thousand values on each side. The bet behind LoRA is that teaching a model a new job needs only a few such directions. A scaling factor, two for this adapter, sets how strongly the update is applied.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "This adapter touches only the attention projections of the language model, four per layer across 24 layers. The experts, which hold most of Inkling’s parameters, are untouched, and so are the vision encoder and the draft head. Because the base stays frozen, one copy of the model can serve several adapters. vLLM can apply them at run time and choose one per request. The card says that serving this adapter that way costs about a fifth of the speed. Merging the update into the weights, as I did below, avoids that cost, at the price of one merged pack per adapter.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "According to the card, the adapter was trained with the asynchronous GRPO trainer in Hugging Face’s TRL library for 100 steps on four NVIDIA B300 GPUs. The tasks were about 500 coding problems, mostly in Python and Go, plus about 900 cybersecurity tasks on Cedar and OpenFGA authorisation, each solved inside Pi at high reasoning effort. The reward is mostly the task’s own verifier, pass or fail. Solved attempts also earn a small bonus for using fewer tool calls and pay a small penalty for generating more tokens. The model was paid to finish the job with less work, so I expected to see fewer tool calls and shorter output.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The base model, the adapter and the MTPLX packs are all published under the Apache 2.0 licence. Pi is MIT-licensed. The adapter’s card links its training recipe, its evaluation trajectories and the TRL scripts, which is more than most fine-tunes publish. The harness-hub account is an organisation run by Hugging Face staff.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The authors also published an earlier preview adapter trained with reasoning switched off. Several of the derived builds on Hugging Face, including the only ready-made MTPLX pack I found, start from that preview. I used the final adapter, because Pi runs Inkling at high effort by default.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Getting it into MTPLX",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "As far as I can tell from its options, MTPLX does not apply a LoRA to the main model at run time. It serves complete model folders, which it calls packs, so the adapter has to be merged into the weights first.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The pack my MTPLX app normally runs does not allow a clean merge. Youssofal’s Optimized Speed build of Inkling compresses the attention matrices to 8 bits. Adding a LoRA to 8-bit weights means unpacking them, adding the update and compressing again, which mixes the adapter’s change with a fresh rounding error. The Optimized Quality build from the same author is, in its own words, the official release with its weights unchanged. Its attention matrices are in BF16, the 16-bit format the official weights ship in. That makes it the closest match to the weights the adapter was trained on. In BF16 the merge is a plain addition. Each matrix W becomes W + 2·B·A, computed in 32-bit floating point and rounded once back to BF16.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The diagram shows the merge. The Optimized Quality pack, with 16-bit attention and 4-bit experts, is cloned with copy-on-write. The Pi adapter supplies two small matrices for each attention projection, and twice their product is added to each of the 96 attention matrices of the clone. The result is a merged pack of the same size, with the same draft head.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "A developer who publishes as metaxito had already written a script for this merge under the Apache 2.0 licence, for the preview adapter. It reads the rank and alpha from the adapter’s own configuration. The final adapter targets the same 96 matrices with the same names and the same rank, so the script ran unchanged. It clones the pack with the file system’s copy-on-write, opens the clone’s weights file in place and rewrites only the bytes of the 96 attention matrices. On my Mac it took 18 seconds.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The procedure has three steps. First download the pack, then the two adapter files from the root of the adapter’s repository, which use the names the script expects. Then run the script with a Python that has MLX and the safetensors library. MTPLX’s own runtime has both. I used the pack at revision 1ee9bded, the adapter at 4e775038 and the script at 9848c431.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Serving it and pointing Pi at it",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "MTPLX accepted the merged folder as a verified pack, because the clone carries the base pack’s runtime metadata. I did not re-stamp it. MTPLX serves one model per server, so switching between packs means restarting the server with another folder. I served each model with the same command line, one at a time, on a separate port so that my everyday setup stayed untouched.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pi needs one entry per model in its models.json. The card insists on the API setting openai completions, because the adapter was trained and evaluated with Pi’s Chat Completions client. Pi’s Responses client was never part of its training.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pi then runs against it with a pi command that selects the adapted model, with thinking set to high. MTPLX reports the reasoning effort it applied to each request, and a spot check confirmed that Pi’s setting reached the server.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The diagram shows the test setup on the MacBook Pro. The Pi coding agent, thinking at high effort, reads, edits and runs tests in a fresh task folder. It sends chat requests and tool calls to the MTPLX server, which loads one of the three Inkling packs, between 17 and 20 gigabytes, when it starts.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Three builds and how I tested them",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "I compared three builds of Inkling 2 Mini. The comparison that isolates the adapter is between the second and the third, which differ only in the merged attention weights. The first is the Speed pack, as a reference point. In the result tables I shorten the third build to Quality + adapter.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table compares the three builds. All three keep the official 4-bit experts and the official draft head. The Speed pack stores attention and the output head in 8 bits and downloads as 17.2 gigabytes. The Quality pack keeps the official 16-bit attention and output head and downloads as 20.2 gigabytes. The third build is the Quality pack with the adapter merged into its attention weights, built locally in 18 seconds.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table lists the test settings. Everything ran on a MacBook Pro with an M5 Pro chip and 48 gigabytes of memory, with my usual apps open, on MTPLX 2.13.3 with multi-token prediction at depth three, one model at a time. Sampling used temperature one, with no top-p or top-k cut-off. Pi 1.7.0 ran at high reasoning effort with my own instructions file and two MTPLX extensions, the same for every build. The coding test was three tasks, four runs each, for each of the three builds, 36 runs in all, with a 15-minute limit and the order of the builds reversed in the second round. The speed test used a short question and an 11,000-token log, and the tool-call test sent 40 identical requests to each build.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Raw speed",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "I repeated last week’s speed test: a short question and a service log of about 11,000 tokens, with 700 tokens of answer each time. Each bar in the chart is the median of six to nine runs. On a newer MTPLX release, the Speed pack wrote a little faster than last week.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The chart shows median writing speed. On the short question, the Speed pack writes 49 tokens a second, the Quality pack 38 and the Quality pack with the adapter 41. On the long log, the figures are 72, 61 and 58.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table adds the spread of the runs and the tokens produced per pass. On the short question, all three builds produce about two tokens per pass. On the long log, the two packs without the adapter produce about 3.3 and the adapted pack about 3.1, with overlapping ranges.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The merge did not change the Quality pack’s speed in any way I could measure. The two Quality builds differ by about three tokens per second, in opposite directions on the two prompts, with overlapping ranges. Their reading speeds on the long log, well over 1,000 tokens per second, overlapped too. Speed depends mostly on how many bytes the Mac reads for each token. The merge changed values without changing a single byte of layout.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "MTPLX’s draft head guesses a few tokens ahead and the full model checks the guesses in one pass. Tokens per pass counts how many tokens each pass produced. The draft head was trained on the original model and nobody retrained it for the adapter. With the adapter it produced about as many tokens per pass as without it, within the spread of the runs. The card reports a similar result for a different drafter on vLLM, which kept nearly all of its acceptance.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Speed pack stayed the fastest. Its attention matrices and output head are stored in 8 bits, half the size of the BF16 ones. MTPLX reads all of them for every token.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "A coding agent with the adapter",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "I gave Pi the same three tasks as last week, each in a fresh folder, now at high reasoning effort, the setting the adapter was trained for.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Create: a small CSV statistics tool with a strict output format, plus its own unit tests. Five hidden tests check the result.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Fix: three planted bugs in an orders module, with failing tests that the model must not edit. A hidden test also checks a rule stated in a docstring.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Review: a user store of about 30 lines with five planted problems, including an authentication bypass and SQL injection.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Every create run passed the five hidden tests. Every fix run made the visible tests pass without editing them. Every review found all five planted problems and ranked the authentication bypass and the SQL injection first and second. On those criteria all three builds scored 12 out of 12. A week earlier, Inkling and Bonsai had passed all three tasks on the same criteria. These tasks are too easy to show a difference in capability in either direction.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The hidden docstring check is the exception. According to the docstring, a discount outside 0–100 is invalid. One run of the Speed pack and one of the Quality pack added that check. The adapter missed it in all four runs. With four runs per build this may be chance. It is also what a reward for doing less could produce, so it is the result I would watch first in a larger test.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The chart shows the median time Pi took on each task, with a line from the fastest to the slowest run. Creating the tool took the Speed pack about two minutes, the Quality pack about two and a half and the adapted pack just over one, although its slowest run took five minutes. Fixing the bugs took between 22 and 27 seconds for all three, and the review between 48 seconds and 72.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table gives the results of each task. Every build passed all four runs of every task. The hidden discount check passed in one fix run of the Speed pack, one of the Quality pack and none of the adapted pack. It also lists the median times and ranges from the chart.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table gives the median tool calls and tokens for each task. On the create task, the adapted pack made four or five tool calls against six or seven for the others, and wrote about 3,300 tokens against about 7,000, with under 700 of reasoning against more than 3,000. On the fix and review tasks, the tool calls were nearly the same, and the adapted pack wrote the fewest tokens.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Passed means the visible criteria above. Times, tool calls and tokens are medians of four runs.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The differences were in the work. On the create task, the largest of the three, the adapter brought the Quality pack’s median time from over two and a half minutes to just over one. Three of its four create runs finished faster than any run of the Quality pack without it. The fourth was the slowest run of all, which I describe below. On the fix and review tasks, the adapter made about as many tool calls as the Quality pack without it. Its turns were shorter, with less reasoning in each, although the time ranges overlap.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The chart shows the tokens written over all 12 runs of each build, split into reasoning and visible answers with tool calls. The Speed pack wrote about 24,000 reasoning tokens and 22,000 others. The Quality pack wrote about 28,000 and 22,000. With the adapter, it wrote about 17,000 and 19,000.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Summed over all 12 runs, the adapter wrote 40% fewer reasoning tokens than the same pack without it and about an eighth fewer tokens of visible answers and tool calls, over a quarter fewer in total. Those sums include the slow run. Using the median of each task instead, reasoning fell by more than half. On the create task it fell to about a fifth. The reward that paid the model for finishing with less work seems to have taught it mostly to think for less time before acting.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "One run went the other way. In one create run, the adapted model wrote a correct tool and a faulty test, then debugged the test before fixing it. The whole run took 23 tool calls and five minutes. No other run in the set used as many tokens. With four runs per model, one such run moves any average, which is why the table shows medians and ranges.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "None of the 36 runs produced a malformed call to Pi’s own tools. The tool errors that Pi recorded were all shell commands that exited with an error, nearly always a test run that failed before the model fixed the code. The mix of tools barely moved. All three builds used bash for most of their work, read to inspect files and write for new ones. None of the 36 runs called edit. To change existing files, the models rewrote them or patched them from the shell.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Tool calls with a custom tool name",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "This test is relevant to anyone who gives the model tools of their own, such as an MCP server or a custom agent. When a model writes a tool call as plain text instead of making it, the agent receives no call and nothing happens.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Last week Inkling handled Pi’s read, bash and edit every time. Given a tool named read_file, it often wrote the call as text. I repeated that test. A request to read two files in parallel with read_file went 40 times to each build, at the same sampling settings as above. I sent half as streamed requests and half as complete ones, because clients use both.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The chart shows the replies to 40 identical requests for two calls to a tool named read file. The Speed pack got 19 right and wrote the other 21 as text. The Quality pack got 13 right and wrote 27 as text. With the adapter, 36 were right and four failed in other ways.",
+          "pause": 0.28
+        },
+        {
+          "kind": "adaptation",
+          "text": "The table splits the correct replies by request type. The Speed pack got 10 of 20 streamed requests right and 9 of 20 complete ones. The Quality pack got 7 and 6, and the adapted pack 19 and 17.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "In their other replies, the two packs without the adapter wrote both calls as JSON text with a missing separator. With the adapter, nine replies in ten made both calls correctly. The adapter was trained only on Pi’s own tools, so I did not expect it to help with a tool it had never seen. My guess is that reinforcement learning on thousands of successful tool calls made the model commit to its native tool-call format more firmly, whatever the tool is called. I have not tested that explanation, and this is one prompt with one tool name.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The adapter’s four failures broke at the same spot as the others, just after the tool’s name. In three of them a stray character from another script, Korean, Sinhala or Chinese, took the place of the separator. Two of those three still made the other call correctly. The fourth repeated the opening of the call until it hit the length limit. Stray characters like these can come from sampling with no top-p or top-k cut-off, which these settings allow, so they may say as much about the sampler as about the adapter.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "Checking the merge",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "Before trusting the merged pack, I compared it with the original using a separate script. Every tensor outside the attention matrices was byte for byte identical, including the vision encoder and the draft head. For each attention matrix, I recomputed W + 2·B·A from the original files. The stored values matched the BF16 rounding of that result bit for bit. The matrices have different shapes for queries, keys, values and outputs, so an update applied in the wrong orientation or to the wrong projection type would have failed.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "That check proves the arithmetic. It cannot prove that the script’s assumptions match the authors’ training setup, because it shares them. The best evidence that the adapter landed where it should is the change in behaviour above, which is large and consistent with the card. I did not compare the merged model with the original plus the adapter applied at run time in 32-bit arithmetic, which would answer the question directly.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The rounding also costs more than I expected. The adapter’s update is well under 1% of the size of each attention matrix. Many individual changes fall below the gap between neighbouring BF16 values, so they round away. Only about a third of the attention weights change in the merge. Measured by size, the difference between the update I wanted and the update the merged weights carry is about two thirds of the update itself. Part of what the authors trained is lost in a BF16 merge. The effects I measured survived it, but a run-time adapter or a higher-precision merge might show more.",
+          "pause": 0.28
+        },
+        {
+          "kind": "heading",
+          "text": "What I take from it",
+          "pause": 0.55
+        },
+        {
+          "kind": "paragraph",
+          "text": "The card’s efficiency claim held on my laptop, although the size of the effect differed. On my tasks the results were the same with and without the adapter, which cut the tokens written over all runs by over a quarter, mostly reasoning. On the largest task it needed about half the time in three runs out of four. The card reports more than a third fewer output tokens on far longer tasks. The improvement I did not expect was in my tool-call test with a name the model had never seen, from a third of replies correct to nine in ten.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Quality pack that the adapter needs is 3 GB larger than the Speed pack. Youssofal lists both packs for Macs with 32 GB or more. With my usual apps open on 48 GB, MTPLX refused requests in seven runs to keep the Mac out of swap. Five of them were runs of the merged pack. I reran them after memory had freed up, so the reruns ran in quieter conditions than the rest. The adapter also missed the one hidden check in every fix run, which may be chance and may not.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "Four runs per task at temperature 1.0 is a small sample. The tool-call result is clear, but it comes from one prompt. Reasoning fell on all three tasks and the create task was faster, but one slow run shows how wide the spread can be. I read the smaller differences as impressions.",
+          "pause": 0.28
+        },
+        {
+          "kind": "paragraph",
+          "text": "For a developer who already runs Inkling 2 Mini with Pi on a Mac with memory to spare, the merge is worth trying, especially with custom tools. For everything else, the Speed pack is faster and smaller. I am keeping both. The merge itself took 18 seconds. Checking it and running the tests took about an hour and a quarter.",
+          "pause": 0.28
+        }
+      ],
+      "audio": {
+        "sha256": "52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab",
+        "bytes": 17139788,
+        "duration": 1428.22,
+        "timings": [
+          {
+            "start": 0,
+            "end": 3.6
+          },
+          {
+            "start": 3.6,
+            "end": 22.325
+          },
+          {
+            "start": 22.325,
+            "end": 57.58
+          },
+          {
+            "start": 57.58,
+            "end": 101.085
+          },
+          {
+            "start": 101.085,
+            "end": 124.59
+          },
+          {
+            "start": 124.59,
+            "end": 127.34
+          },
+          {
+            "start": 127.34,
+            "end": 176.945
+          },
+          {
+            "start": 176.945,
+            "end": 212.925
+          },
+          {
+            "start": 212.925,
+            "end": 257.005
+          },
+          {
+            "start": 257.005,
+            "end": 279.335
+          },
+          {
+            "start": 279.335,
+            "end": 299.065
+          },
+          {
+            "start": 299.065,
+            "end": 302.615
+          },
+          {
+            "start": 302.615,
+            "end": 318.045
+          },
+          {
+            "start": 318.045,
+            "end": 368.3
+          },
+          {
+            "start": 368.3,
+            "end": 392.905
+          },
+          {
+            "start": 392.905,
+            "end": 424.76
+          },
+          {
+            "start": 424.76,
+            "end": 451.265
+          },
+          {
+            "start": 451.265,
+            "end": 454.615
+          },
+          {
+            "start": 454.615,
+            "end": 479.295
+          },
+          {
+            "start": 479.295,
+            "end": 497.1
+          },
+          {
+            "start": 497.1,
+            "end": 513.18
+          },
+          {
+            "start": 513.18,
+            "end": 534.585
+          },
+          {
+            "start": 534.585,
+            "end": 538.235
+          },
+          {
+            "start": 538.235,
+            "end": 557.815
+          },
+          {
+            "start": 557.815,
+            "end": 585.495
+          },
+          {
+            "start": 585.495,
+            "end": 635
+          },
+          {
+            "start": 635,
+            "end": 637.175
+          },
+          {
+            "start": 637.175,
+            "end": 657.455
+          },
+          {
+            "start": 657.455,
+            "end": 674.96
+          },
+          {
+            "start": 674.96,
+            "end": 694.24
+          },
+          {
+            "start": 694.24,
+            "end": 720.52
+          },
+          {
+            "start": 720.52,
+            "end": 748.225
+          },
+          {
+            "start": 748.225,
+            "end": 762.13
+          },
+          {
+            "start": 762.13,
+            "end": 765.73
+          },
+          {
+            "start": 765.73,
+            "end": 775.71
+          },
+          {
+            "start": 775.71,
+            "end": 785.89
+          },
+          {
+            "start": 785.89,
+            "end": 797.12
+          },
+          {
+            "start": 797.12,
+            "end": 806.9
+          },
+          {
+            "start": 806.9,
+            "end": 834.93
+          },
+          {
+            "start": 834.93,
+            "end": 859.335
+          },
+          {
+            "start": 859.335,
+            "end": 884.815
+          },
+          {
+            "start": 884.815,
+            "end": 903.02
+          },
+          {
+            "start": 903.02,
+            "end": 929
+          },
+          {
+            "start": 929,
+            "end": 937.005
+          },
+          {
+            "start": 937.005,
+            "end": 969.06
+          },
+          {
+            "start": 969.06,
+            "end": 992.59
+          },
+          {
+            "start": 992.59,
+            "end": 1020.97
+          },
+          {
+            "start": 1020.97,
+            "end": 1044.425
+          },
+          {
+            "start": 1044.425,
+            "end": 1072.305
+          },
+          {
+            "start": 1072.305,
+            "end": 1076.205
+          },
+          {
+            "start": 1076.205,
+            "end": 1092.935
+          },
+          {
+            "start": 1092.935,
+            "end": 1116.99
+          },
+          {
+            "start": 1116.99,
+            "end": 1137.47
+          },
+          {
+            "start": 1137.47,
+            "end": 1153.15
+          },
+          {
+            "start": 1153.15,
+            "end": 1187.355
+          },
+          {
+            "start": 1187.355,
+            "end": 1216.085
+          },
+          {
+            "start": 1216.085,
+            "end": 1218.785
+          },
+          {
+            "start": 1218.785,
+            "end": 1254.09
+          },
+          {
+            "start": 1254.09,
+            "end": 1279.795
+          },
+          {
+            "start": 1279.795,
+            "end": 1317.925
+          },
+          {
+            "start": 1317.925,
+            "end": 1320.25
+          },
+          {
+            "start": 1320.25,
+            "end": 1355.205
+          },
+          {
+            "start": 1355.205,
+            "end": 1387.985
+          },
+          {
+            "start": 1387.985,
+            "end": 1407.34
+          },
+          {
+            "start": 1407.34,
+            "end": 1428.22
+          }
+        ],
+        "reusedChunks": 2,
+        "generationSeconds": 68.49001008400228,
+        "path": "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3"
+      }
     }
   }
 }

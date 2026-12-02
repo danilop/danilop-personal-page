@@ -1,0 +1,76 @@
+schemaVersion: 1
+blocks:
+  local-setup:
+    kind: diagram
+    source:
+      format: mermaid
+      path: ./local-setup.mmd
+    caption: The test setup. One model at a time runs in MTPLX, and Pi works in a fresh folder for every task.
+    description: On a MacBook Pro with an M5 Pro chip and 48 GB of memory, the Pi coding agent, set to high reasoning effort, reads, edits and runs tests in a fresh task folder. It sends chat requests and tool calls to an MTPLX server on port 8001 with multi-token prediction at depth 3. The server loads one of three Inkling 2 Mini packs, between 17 and 20 GB, when it starts.
+  merge:
+    kind: diagram
+    source:
+      format: mermaid
+      path: ./merge.mmd
+    caption: The merge. The adapter’s update is added to the 96 attention matrices of a copy of the pack, and everything else stays byte for byte the same.
+    description: The Optimized Quality pack, with BF16 attention and 4-bit experts, is cloned copy-on-write. The Pi adapter, a rank-32 LoRA of 53 MB, supplies two small matrices per projection. Two times B times A is added to each of the 96 attention matrices of the clone. The result is a merged pack of the same size with the same draft head.
+  model-speed:
+    kind: chart
+    source:
+      format: vega-lite
+      path: ./model-speed.vl.json
+      data: ./model-speed.csv
+    render:
+      web:
+        plugin: vega-lite
+        options: { width: 460, height: 200 }
+      book:
+        plugin: vega-lite
+        options: { width: 460, height: 200 }
+    caption: Writing speed. The merge made no difference I could measure to the Quality pack’s speed. The Speed pack stays the fastest of the three.
+    description: A grouped bar chart of median tokens per second while writing a 700-token answer. Short question, Speed pack 49, Quality pack 38, Quality pack with Pi adapter 41. Long log of 11,000 tokens, Speed pack 72, Quality pack 61, Quality pack with Pi adapter 58. Six to nine runs per bar.
+  pi-time:
+    kind: chart
+    source:
+      format: vega-lite
+      path: ./pi-time.vl.json
+      data: ./pi-time.csv
+    render:
+      web:
+        plugin: vega-lite
+        options: { width: 460, height: 240 }
+      book:
+        plugin: vega-lite
+        options: { width: 460, height: 240 }
+    caption: Three coding tasks in Pi. With the adapter, the Quality pack’s median time on the create task fell by more than half. The lines run from the fastest to the slowest of four runs.
+    description: A grouped bar chart of median seconds for the Pi coding agent to finish each task, four runs per bar, with a line from the fastest to the slowest run. Create a tool, Speed pack 128 seconds (93 to 136), Quality pack 154 (95 to 243), Quality pack with Pi adapter 71 (44 to 304). Fix three bugs, 24 (18 to 28), 27 (17 to 28) and 22 seconds (16 to 51). Review a file, 48 (34 to 80), 72 (58 to 101) and 54 seconds (42 to 62).
+  pi-tokens:
+    kind: chart
+    source:
+      format: vega-lite
+      path: ./pi-tokens.vl.json
+      data: ./pi-tokens.csv
+    render:
+      web:
+        plugin: vega-lite
+        options: { width: 460, height: 170 }
+      book:
+        plugin: vega-lite
+        options: { width: 460, height: 170 }
+    caption: Tokens written in Pi. With the adapter, reasoning fell by 40%, and visible answers and tool calls by about an eighth.
+    description: A stacked bar chart of tokens written over all 12 Pi runs of each model. Speed pack, 24,474 reasoning tokens and 21,664 tokens of answers and tool calls. Quality pack, 28,268 and 22,261. Quality pack with Pi adapter, 16,951 and 19,315.
+  tool-calls:
+    kind: chart
+    source:
+      format: vega-lite
+      path: ./tool-calls.vl.json
+      data: ./tool-calls.csv
+    render:
+      web:
+        plugin: vega-lite
+        options: { width: 460, height: 170 }
+      book:
+        plugin: vega-lite
+        options: { width: 460, height: 170 }
+    caption: The same tool-call request sent 40 times to each build. With the adapter, nine replies in ten made both calls correctly, against a third without it.
+    description: A stacked bar chart of 40 replies per model to a request that needs two parallel calls to a tool named read_file. Speed pack, 19 correct and 21 with the calls written as text. Quality pack, 13 correct and 27 as text. Quality pack with Pi adapter, 36 correct and 4 other failures, three with a stray character in the call and one that repeated a fragment.

@@ -1,0 +1,10 @@
+task,model,seconds,min,max,label
+Create a tool,Speed pack,127.5,93.3,136.1,2 min 8 s
+Create a tool,Quality pack,153.9,95.3,242.6,2 min 34 s
+Create a tool,Quality pack with Pi adapter,71.0,44.2,304.3,1 min 11 s
+Fix three bugs,Speed pack,23.8,18.1,28.1,24 s
+Fix three bugs,Quality pack,26.5,17.4,28.2,27 s
+Fix three bugs,Quality pack with Pi adapter,22.4,15.5,50.5,22 s
+Review a file,Speed pack,48.1,33.9,79.9,48 s
+Review a file,Quality pack,72.0,57.5,100.5,1 min 12 s
+Review a file,Quality pack with Pi adapter,53.5,42.3,61.5,54 s

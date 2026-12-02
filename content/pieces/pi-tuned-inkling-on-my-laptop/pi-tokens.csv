@@ -1,0 +1,7 @@
+model,kind,tokens,order
+Speed pack,Reasoning,24474,1
+Speed pack,Answers and tool calls,21664,2
+Quality pack,Reasoning,28268,1
+Quality pack,Answers and tool calls,22261,2
+Quality pack with Pi adapter,Reasoning,16951,1
+Quality pack with Pi adapter,Answers and tool calls,19315,2

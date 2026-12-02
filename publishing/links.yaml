@@ -10,3 +10,5 @@ links:
     ref: from-first-commit-to-self-improving-agent
   inkling-bonsai:
     ref: open-weights-on-my-laptop
+  pi-inkling:
+    ref: pi-tuned-inkling-on-my-laptop

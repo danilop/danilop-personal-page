@@ -1,0 +1,142 @@
+schemaVersion: 1
+voice: bm_george
+pace: 1
+profile: kokoro-mlx-bf16-v1
+pronunciations: {}
+adaptations:
+  merge:
+    treatment: explanation
+    sourceHash: 8a1f84980c4fe0cb616ab19056321ba1596232adf043874640ecde1d7fae3dad
+    text: The diagram shows the merge. The Optimized Quality pack, with 16-bit
+      attention and 4-bit experts, is cloned with copy-on-write. The Pi adapter
+      supplies two small matrices for each attention projection, and twice their
+      product is added to each of the 96 attention matrices of the clone. The
+      result is a merged pack of the same size, with the same draft head.
+    reason: Reviewed against the saved diagram source and description.
+  code-0d4737a244e986ba4b96a36e:
+    treatment: skip
+    sourceHash: 0f9ec2d5e8ad45c48a6cc24e670831cfe1414744288502a6ad064d6913946419
+    text: ""
+    reason: Shell commands for the three steps the previous paragraph already
+      describes; reading paths and flags aloud adds nothing.
+  code-cfd7afc90b17e0d589222e62:
+    treatment: skip
+    sourceHash: f7dc2e599252177c87b408eed5d9e30c7baa127f38b4412e6c6b68df88879cb3
+    text: ""
+    reason: The serve command line; its settings are spoken in the settings table.
+  inlineCode-772b3f7e6b5251bdacde5010:
+    treatment: explanation
+    sourceHash: dd7da82bf3d0f76937ac4cd9a5d276e06c6143e3d7f355393875f77ae8ede86a
+    text: the API setting openai completions
+    reason: JSON key and value spoken as a short phrase.
+  code-e484f116bc36d1d6ebb9caad:
+    treatment: skip
+    sourceHash: abcda544f1d94516556bde9f142a6f391d0702a1f1234fcf32a328d498d2c08d
+    text: ""
+    reason: Pi's models.json entry; the surrounding prose says what it sets.
+  inlineCode-28646c56326f34d31f09a090:
+    treatment: explanation
+    sourceHash: e7f8ba985f832dfd514c39fc55acc7b8199f26161fa83424615781cc05536f29
+    text: a pi command that selects the adapted model, with thinking set to high
+    reason: Command line spoken as what it does.
+  local-setup:
+    treatment: explanation
+    sourceHash: 95946d5c6833ad1a3841d93ae8065bbe1bd90a8d65434532143630d26de1645c
+    text: The diagram shows the test setup on the MacBook Pro. The Pi coding agent,
+      thinking at high effort, reads, edits and runs tests in a fresh task
+      folder. It sends chat requests and tool calls to the MTPLX server, which
+      loads one of the three Inkling packs, between 17 and 20 gigabytes, when it
+      starts.
+    reason: Reviewed against the saved diagram source and description.
+  table-6bb48db933e919e72d98fa54:
+    treatment: explanation
+    sourceHash: 5c528f44c3a1d60238a2cb4fe8b7097b0e178c44fe4a877cfa1bff0924343503
+    text: The table compares the three builds. All three keep the official 4-bit
+      experts and the official draft head. The Speed pack stores attention and
+      the output head in 8 bits and downloads as 17.2 gigabytes. The Quality
+      pack keeps the official 16-bit attention and output head and downloads as
+      20.2 gigabytes. The third build is the Quality pack with the adapter
+      merged into its attention weights, built locally in 18 seconds.
+    reason: Reviewed against the saved table; every row is spoken.
+  table-621fa352f8af0510be0b8a67:
+    treatment: explanation
+    sourceHash: 0ab320420fe8c0b61e9b8f76164c8caebcacee8b71c5b129072b6d9003182ea1
+    text: The table lists the test settings. Everything ran on a MacBook Pro with an
+      M5 Pro chip and 48 gigabytes of memory, with my usual apps open, on MTPLX
+      2.13.3 with multi-token prediction at depth three, one model at a time.
+      Sampling used temperature one, with no top-p or top-k cut-off. Pi 1.7.0
+      ran at high reasoning effort with my own instructions file and two MTPLX
+      extensions, the same for every build. The coding test was three tasks,
+      four runs each, for each of the three builds, 36 runs in all, with a
+      15-minute limit and the order of the builds reversed in the second round.
+      The speed test used a short question and an 11,000-token log, and the
+      tool-call test sent 40 identical requests to each build.
+    reason: Reviewed against the saved table; every row is spoken.
+  model-speed:
+    treatment: explanation
+    sourceHash: 67c6eddfa807a538deff4502e260daaab1cd0a800a11192f2b837afb9bd75529
+    text: The chart shows median writing speed. On the short question, the Speed
+      pack writes 49 tokens a second, the Quality pack 38 and the Quality pack
+      with the adapter 41. On the long log, the figures are 72, 61 and 58.
+    reason: Reviewed against the chart data and description.
+  table-5245be199a6c93e874cd8f6a:
+    treatment: explanation
+    sourceHash: bf71e9aa082f02f05f1ede474b1a8490a344dad239abd3dfdd7051d4add8d3b2
+    text: The table adds the spread of the runs and the tokens produced per pass. On
+      the short question, all three builds produce about two tokens per pass. On
+      the long log, the two packs without the adapter produce about 3.3 and the
+      adapted pack about 3.1, with overlapping ranges.
+    reason: Reviewed against the saved table; the speeds are already spoken with the
+      chart, so only the new columns are summarised.
+  pi-time:
+    treatment: explanation
+    sourceHash: 9b85899656e1becb9b71de3ca8ecca16a1c22a81cf6e9166f452bf0ff51e405b
+    text: The chart shows the median time Pi took on each task, with a line from the
+      fastest to the slowest run. Creating the tool took the Speed pack about
+      two minutes, the Quality pack about two and a half and the adapted pack
+      just over one, although its slowest run took five minutes. Fixing the bugs
+      took between 22 and 27 seconds for all three, and the review between 48
+      seconds and 72.
+    reason: Reviewed against the chart data and description.
+  table-ae9851d5ec6133df33a3ad6c:
+    treatment: explanation
+    sourceHash: b267026c91cf05e51e2f4f3a4e92a04e71edce63747f4656e467fa32afb71f37
+    text: The table gives the results of each task. Every build passed all four runs
+      of every task. The hidden discount check passed in one fix run of the
+      Speed pack, one of the Quality pack and none of the adapted pack. It also
+      lists the median times and ranges from the chart.
+    reason: Reviewed against the saved table; times are spoken with the chart.
+  table-fbb6f6c0ca472ed49ed46359:
+    treatment: explanation
+    sourceHash: 409d2b2120cb942277ff1e2d2d05de19fed329a268e7e1ef7b8582f706cae7d8
+    text: The table gives the median tool calls and tokens for each task. On the
+      create task, the adapted pack made four or five tool calls against six or
+      seven for the others, and wrote about 3,300 tokens against about 7,000,
+      with under 700 of reasoning against more than 3,000. On the fix and review
+      tasks, the tool calls were nearly the same, and the adapted pack wrote the
+      fewest tokens.
+    reason: Reviewed against the saved table; rounded for listening.
+  pi-tokens:
+    treatment: explanation
+    sourceHash: 715856df541c5b4094ce55ebda3b35bf85e2bb361693874e33c113a36e93946b
+    text: The chart shows the tokens written over all 12 runs of each build, split
+      into reasoning and visible answers with tool calls. The Speed pack wrote
+      about 24,000 reasoning tokens and 22,000 others. The Quality pack wrote
+      about 28,000 and 22,000. With the adapter, it wrote about 17,000 and
+      19,000.
+    reason: Reviewed against the chart data and description.
+  tool-calls:
+    treatment: explanation
+    sourceHash: b34435333b335c5dad3e2c763cf4e57a07bbb4dcb8a519f1f9276fe33e9f2de9
+    text: The chart shows the replies to 40 identical requests for two calls to a
+      tool named read file. The Speed pack got 19 right and wrote the other 21
+      as text. The Quality pack got 13 right and wrote 27 as text. With the
+      adapter, 36 were right and four failed in other ways.
+    reason: Reviewed against the chart data and description.
+  table-791166c4d520579e0469d3e3:
+    treatment: explanation
+    sourceHash: 59ccc0181ffa73f592e6d424d718c1c6bbb6aa397aa14bfc7acec5d655bef192
+    text: The table splits the correct replies by request type. The Speed pack got
+      10 of 20 streamed requests right and 9 of 20 complete ones. The Quality
+      pack got 7 and 6, and the adapted pack 19 and 17.
+    reason: Reviewed against the saved table; every row is spoken.

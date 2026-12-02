@@ -1,0 +1,10 @@
+flowchart TB
+  base[("Optimized Quality pack<br/>BF16 attention, 4-bit experts")]
+  lora[/"Pi adapter<br/>LoRA, rank 32, 53 MB"/]
+  clone["Copy-on-write clone<br/>of the pack"]
+  merge("Add 2 × B·A to each of<br/>96 attention matrices")
+  out[("Merged pack<br/>same size, same draft head")]
+  base --> clone
+  clone --> merge
+  lora --> merge
+  merge --> out

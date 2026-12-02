@@ -1,0 +1,7 @@
+prompt,model,tokens_per_second,label
+Short question,Speed pack,48.7,49
+Short question,Quality pack,37.7,38
+Short question,Quality pack with Pi adapter,41.0,41
+Long log,Speed pack,71.8,72
+Long log,Quality pack,61.2,61
+Long log,Quality pack with Pi adapter,58.3,58

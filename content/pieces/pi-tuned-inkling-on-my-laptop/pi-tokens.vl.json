@@ -1,0 +1,133 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Inter, system-ui, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#13191c",
+      "labelFontSize": 13,
+      "titleColor": "#586371",
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e2ded3",
+      "labelFlush": false
+    },
+    "legend": {
+      "labelColor": "#13191c",
+      "labelFontSize": 13,
+      "orient": "top",
+      "title": null,
+      "symbolSize": 110,
+      "labelLimit": 0
+    }
+  },
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "sort": [
+        "Speed pack",
+        "Quality pack",
+        "Quality pack with Pi adapter"
+      ],
+      "title": null,
+      "axis": {
+        "grid": false,
+        "labelPadding": 10,
+        "labelLimit": 0,
+        "labelFontWeight": {
+          "condition": {
+            "test": "datum.value === 'Quality pack with Pi adapter'",
+            "value": "bold"
+          },
+          "value": "normal"
+        }
+      }
+    },
+    "x": {
+      "field": "x0",
+      "type": "quantitative",
+      "title": "Tokens written over all 12 runs (lower is better)",
+      "axis": {
+        "tickCount": 5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Reasoning",
+              "Answers and tool calls"
+            ],
+            "range": [
+              "#c9a227",
+              "#c9c9c3"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "columns": 2
+          }
+        },
+        "x2": {
+          "field": "x1"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "color": "#13191c"
+      },
+      "encoding": {
+        "x": {
+          "field": "xmid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "tokens",
+          "type": "quantitative",
+          "format": ","
+        }
+      }
+    }
+  ],
+  "transform": [
+    {
+      "stack": "tokens",
+      "groupby": [
+        "model"
+      ],
+      "sort": [
+        {
+          "field": "order"
+        }
+      ],
+      "as": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "calculate": "(datum.x0 + datum.x1) / 2",
+      "as": "xmid"
+    }
+  ]
+}

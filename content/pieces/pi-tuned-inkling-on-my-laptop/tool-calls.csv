@@ -1,0 +1,7 @@
+model,result,requests,order
+Speed pack,Correct,19,1
+Speed pack,Written as text,21,2
+Quality pack,Correct,13,1
+Quality pack,Written as text,27,2
+Quality pack with Pi adapter,Correct,36,1
+Quality pack with Pi adapter,Other failures,4,2
