@@ -113,14 +113,16 @@ writes an unlisted import page for every `medium-assisted` assignment at
 `/import/medium/<slug>/`. It holds the Medium copy as plain HTML: the title, the
 opening attribution line, charts and diagrams as PNGs, and tables as PNGs. Medium's
 **Import a story** fetches that page and re-hosts its images itself, so nothing
-is pasted or uploaded by hand. The page carries `noindex, nofollow` and a canonical
-link to the original article, has no search-index marker, and is not in the
-sitemap, RSS feed or listings.
+is pasted or uploaded by hand. The page carries `noindex, nofollow`, has no
+search-index marker, and is not in the sitemap, RSS feed or listings.
 
-Medium sets the story's canonical link to the URL it imports, so after the import
-set the canonical link to the original article in the story's advanced settings,
-and keep only one attribution if Medium adds its own footer. Both steps are
-checked on the first real import.
+It deliberately has no canonical link. The first real import (2 December 2026)
+showed that Medium's importer follows a page's canonical link: it imported the
+original article page, with its SVG figures and narration transcript, instead of
+the import page. Medium sets the story's canonical link to the URL it imports, so
+after the import set it to the original article under the story's **More
+settings → Advanced Settings → Customize Canonical Link**, and keep only one
+attribution if Medium adds its own footer.
 
 Tables become images only for the Medium profile; DEV keeps Markdown tables.
 Each table is rendered by `core/table-image.ts`:

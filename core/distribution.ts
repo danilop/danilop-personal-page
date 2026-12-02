@@ -319,7 +319,9 @@ function checkStored(remote: Remote, payload: Payload) {
 /**
  * An unlisted page for Medium's "Import a story": the Medium copy as plain HTML,
  * so Medium fetches and re-hosts its PNG images itself. Search engines are told
- * not to index it and to treat the original article as canonical.
+ * not to index it. It has no canonical link: Medium's importer follows one and
+ * would import the original page instead; set the story's canonical link to the
+ * original in Medium after importing.
  */
 export async function mediumImportPage(payload: Payload) {
   const body = String(
@@ -340,7 +342,6 @@ export async function mediumImportPage(payload: Payload) {
 <title>${text(payload.title)}</title>
 <meta name="description" content="${text(payload.description)}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="${text(payload.canonical_url)}">
 </head>
 <body>
 <article>
