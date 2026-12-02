@@ -1347,8 +1347,8 @@
     "pi-tuned-inkling-on-my-laptop:a5a945d955758ada": {
       "pieceId": "pi-tuned-inkling-on-my-laptop",
       "title": "Teaching Inkling 2 Mini to think less in Pi",
-      "speechHash": "d015d999de98ad3f136b1b779f32a2eb1ba0799fcab40d1d99583d9dbbebeea1",
-      "reviewHash": "5bb43f0f9b35871e78304b23c68df8e4c2203560b75003fb7b5c8d35f1ae20b1",
+      "speechHash": "209729b9d0d26adbd1d53bb70e4326282361243ce2bf810416f978e8de82b900",
+      "reviewHash": "2df00f39351e47d6ef0ccf085b7f56013c603384706e8ac5be7e6c19da5f9520",
       "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
       "settings": {
         "schemaVersion": 1,
@@ -1359,103 +1359,103 @@
         "adaptations": {
           "merge": {
             "treatment": "explanation",
-            "sourceHash": "8a1f84980c4fe0cb616ab19056321ba1596232adf043874640ecde1d7fae3dad",
+            "sourceHash": "237fcc689dcc5ad4f771879ee06e57c89d2ed5405c5a782d44bbde14d32df1b2",
             "text": "The diagram shows the merge. The Optimized Quality pack, with 16-bit attention and 4-bit experts, is cloned with copy-on-write. The Pi adapter supplies two small matrices for each attention projection, and twice their product is added to each of the 96 attention matrices of the clone. The result is a merged pack of the same size, with the same draft head.",
             "reason": "Reviewed against the saved diagram source and description."
           },
           "code-0d4737a244e986ba4b96a36e": {
             "treatment": "skip",
-            "sourceHash": "0f9ec2d5e8ad45c48a6cc24e670831cfe1414744288502a6ad064d6913946419",
+            "sourceHash": "6123f5be923d1bbbd49468ab6417141a5a7eeb6429e8bb1a2a0daea02995d6dd",
             "text": "",
             "reason": "Shell commands for the three steps the previous paragraph already describes; reading paths and flags aloud adds nothing."
           },
           "code-cfd7afc90b17e0d589222e62": {
             "treatment": "skip",
-            "sourceHash": "f7dc2e599252177c87b408eed5d9e30c7baa127f38b4412e6c6b68df88879cb3",
+            "sourceHash": "53492601a489fe9e2d455f714944268f5679de613a1051c216480b79b5985208",
             "text": "",
             "reason": "The serve command line; its settings are spoken in the settings table."
           },
           "inlineCode-772b3f7e6b5251bdacde5010": {
             "treatment": "explanation",
-            "sourceHash": "dd7da82bf3d0f76937ac4cd9a5d276e06c6143e3d7f355393875f77ae8ede86a",
+            "sourceHash": "3236794bfc2936ff06a6d446f546e42f40dd43ca3c3059833bddfa699680be1d",
             "text": "the API setting openai completions",
             "reason": "JSON key and value spoken as a short phrase."
           },
           "code-e484f116bc36d1d6ebb9caad": {
             "treatment": "skip",
-            "sourceHash": "abcda544f1d94516556bde9f142a6f391d0702a1f1234fcf32a328d498d2c08d",
+            "sourceHash": "f2a17d1e05a8645a45356723d2b40274a832d3fe1ad0912fe93c49fcfe154ca1",
             "text": "",
             "reason": "Pi's models.json entry; the surrounding prose says what it sets."
           },
           "inlineCode-28646c56326f34d31f09a090": {
             "treatment": "explanation",
-            "sourceHash": "e7f8ba985f832dfd514c39fc55acc7b8199f26161fa83424615781cc05536f29",
+            "sourceHash": "50ebf217a16b457c0bac329321506e68f6f66f838fe7baaec0a9b9e8f245b2e4",
             "text": "a pi command that selects the adapted model, with thinking set to high",
             "reason": "Command line spoken as what it does."
           },
           "local-setup": {
             "treatment": "explanation",
-            "sourceHash": "95946d5c6833ad1a3841d93ae8065bbe1bd90a8d65434532143630d26de1645c",
+            "sourceHash": "4846fa8d4bb2804f84ef96c005fbd7976e02d32afa2a08d1ee5693286a80376d",
             "text": "The diagram shows the test setup on the MacBook Pro. The Pi coding agent, thinking at high effort, reads, edits and runs tests in a fresh task folder. It sends chat requests and tool calls to the MTPLX server, which loads one of the three Inkling packs, between 17 and 20 gigabytes, when it starts.",
             "reason": "Reviewed against the saved diagram source and description."
           },
           "table-6bb48db933e919e72d98fa54": {
             "treatment": "explanation",
-            "sourceHash": "5c528f44c3a1d60238a2cb4fe8b7097b0e178c44fe4a877cfa1bff0924343503",
+            "sourceHash": "b10c2ca9f521e3bd4fedf79b2e57c435162c1b0de60ce336a1f3e0b2715e3a56",
             "text": "The table compares the three builds. All three keep the official 4-bit experts and the official draft head. The Speed pack stores attention and the output head in 8 bits and downloads as 17.2 gigabytes. The Quality pack keeps the official 16-bit attention and output head and downloads as 20.2 gigabytes. The third build is the Quality pack with the adapter merged into its attention weights, built locally in 18 seconds.",
             "reason": "Reviewed against the saved table; every row is spoken."
           },
           "table-621fa352f8af0510be0b8a67": {
             "treatment": "explanation",
-            "sourceHash": "0ab320420fe8c0b61e9b8f76164c8caebcacee8b71c5b129072b6d9003182ea1",
+            "sourceHash": "c318136e2b77f01fbfecc276931e5482ea93f87e62eefd5d85600180deb961ef",
             "text": "The table lists the test settings. Everything ran on a MacBook Pro with an M5 Pro chip and 48 gigabytes of memory, with my usual apps open, on MTPLX 2.13.3 with multi-token prediction at depth three, one model at a time. Sampling used temperature one, with no top-p or top-k cut-off. Pi 1.7.0 ran at high reasoning effort with my own instructions file and two MTPLX extensions, the same for every build. The coding test was three tasks, four runs each, for each of the three builds, 36 runs in all, with a 15-minute limit and the order of the builds reversed in the second round. The speed test used a short question and an 11,000-token log, and the tool-call test sent 40 identical requests to each build.",
             "reason": "Reviewed against the saved table; every row is spoken."
           },
           "model-speed": {
             "treatment": "explanation",
-            "sourceHash": "67c6eddfa807a538deff4502e260daaab1cd0a800a11192f2b837afb9bd75529",
+            "sourceHash": "adf0118719bc8a44da2b345a4a18c8b028462d2c19921291cc017887fb9be84d",
             "text": "The chart shows median writing speed. On the short question, the Speed pack writes 49 tokens a second, the Quality pack 38 and the Quality pack with the adapter 41. On the long log, the figures are 72, 61 and 58.",
             "reason": "Reviewed against the chart data and description."
           },
           "table-5245be199a6c93e874cd8f6a": {
             "treatment": "explanation",
-            "sourceHash": "bf71e9aa082f02f05f1ede474b1a8490a344dad239abd3dfdd7051d4add8d3b2",
+            "sourceHash": "019a75c9a09b9f06bad5a8ccf2f76e1ee5b0182d26b36604ca6dc03bcdc751cc",
             "text": "The table adds the spread of the runs and the tokens produced per pass. On the short question, all three builds produce about two tokens per pass. On the long log, the two packs without the adapter produce about 3.3 and the adapted pack about 3.1, with overlapping ranges.",
             "reason": "Reviewed against the saved table; the speeds are already spoken with the chart, so only the new columns are summarised."
           },
           "pi-time": {
             "treatment": "explanation",
-            "sourceHash": "9b85899656e1becb9b71de3ca8ecca16a1c22a81cf6e9166f452bf0ff51e405b",
+            "sourceHash": "46676f65a0331ba8d787b1f7e766e6ea8c1c86162ce9646d530320e1b429f330",
             "text": "The chart shows the median time Pi took on each task, with a line from the fastest to the slowest run. Creating the tool took the Speed pack about two minutes, the Quality pack about two and a half and the adapted pack just over one, although its slowest run took five minutes. Fixing the bugs took between 22 and 27 seconds for all three, and the review between 48 seconds and 72.",
             "reason": "Reviewed against the chart data and description."
           },
           "table-ae9851d5ec6133df33a3ad6c": {
             "treatment": "explanation",
-            "sourceHash": "b267026c91cf05e51e2f4f3a4e92a04e71edce63747f4656e467fa32afb71f37",
+            "sourceHash": "3c183a763dd905f40f9ae0ebf3c9413c5a20c25d6aab60ffb17624455de55121",
             "text": "The table gives the results of each task. Every build passed all four runs of every task. The hidden discount check passed in one fix run of the Speed pack, one of the Quality pack and none of the adapted pack. It also lists the median times and ranges from the chart.",
             "reason": "Reviewed against the saved table; times are spoken with the chart."
           },
           "table-fbb6f6c0ca472ed49ed46359": {
             "treatment": "explanation",
-            "sourceHash": "409d2b2120cb942277ff1e2d2d05de19fed329a268e7e1ef7b8582f706cae7d8",
+            "sourceHash": "10edc5a5370d478828bf2a9a40b8e20f196ecd5a6badb3cc9a3a58967aee8a30",
             "text": "The table gives the median tool calls and tokens for each task. On the create task, the adapted pack made four or five tool calls against six or seven for the others, and wrote about 3,300 tokens against about 7,000, with under 700 of reasoning against more than 3,000. On the fix and review tasks, the tool calls were nearly the same, and the adapted pack wrote the fewest tokens.",
             "reason": "Reviewed against the saved table; rounded for listening."
           },
           "pi-tokens": {
             "treatment": "explanation",
-            "sourceHash": "715856df541c5b4094ce55ebda3b35bf85e2bb361693874e33c113a36e93946b",
+            "sourceHash": "5b53d24122193a37a03d6a1645a85f0b466877171145fdfe0945636d8f3fd7f4",
             "text": "The chart shows the tokens written over all 12 runs of each build, split into reasoning and visible answers with tool calls. The Speed pack wrote about 24,000 reasoning tokens and 22,000 others. The Quality pack wrote about 28,000 and 22,000. With the adapter, it wrote about 17,000 and 19,000.",
             "reason": "Reviewed against the chart data and description."
           },
           "tool-calls": {
             "treatment": "explanation",
-            "sourceHash": "b34435333b335c5dad3e2c763cf4e57a07bbb4dcb8a519f1f9276fe33e9f2de9",
+            "sourceHash": "b6932bea9dc98b2dabcead74fa49ffd9b7605cbc5e18049ff943ed756c7a58f4",
             "text": "The chart shows the replies to 40 identical requests for two calls to a tool named read file. The Speed pack got 19 right and wrote the other 21 as text. The Quality pack got 13 right and wrote 27 as text. With the adapter, 36 were right and four failed in other ways.",
             "reason": "Reviewed against the chart data and description."
           },
           "table-791166c4d520579e0469d3e3": {
             "treatment": "explanation",
-            "sourceHash": "59ccc0181ffa73f592e6d424d718c1c6bbb6aa397aa14bfc7acec5d655bef192",
+            "sourceHash": "b2c98902498b868ba400e8d7302d6b70a80455af769fe9cd136521338b2c3826",
             "text": "The table splits the correct replies by request type. The Speed pack got 10 of 20 streamed requests right and 9 of 20 complete ones. The Quality pack got 7 and 6, and the adapted pack 19 and 17.",
             "reason": "Reviewed against the saved table; every row is spoken."
           }
@@ -1509,7 +1509,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "The base model, the adapter and the MTPLX packs are all published under the Apache 2.0 licence. Pi is MIT-licensed. The adapter’s card links its training recipe, its evaluation trajectories and the TRL scripts, which is more than most fine-tunes publish. The harness-hub account is an organisation run by Hugging Face staff.",
+          "text": "The base model, the adapter and the MTPLX packs are all published under the Apache 2.0 licence. Pi is MIT-licensed. The adapter’s card links its training recipe, its evaluation trajectories and the TRL scripts, which is more than most fine-tunes publish. The harness-hub account is an organisation run by Hugging Face staff. The same account has published adapters for other coding agents too. Qwen3.8 27B has adapters for Pi, OpenCode and Hermes Agent, plus one that merges all three. For Inkling 2 Mini, there are adapters only for Pi so far.",
           "pause": 0.28
         },
         {
@@ -1789,9 +1789,9 @@
         }
       ],
       "audio": {
-        "sha256": "52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab",
-        "bytes": 17139788,
-        "duration": 1428.22,
+        "sha256": "d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a",
+        "bytes": 17333900,
+        "duration": 1444.395,
         "timings": [
           {
             "start": 0,
@@ -1831,232 +1831,232 @@
           },
           {
             "start": 257.005,
-            "end": 279.335
+            "end": 295.51
           },
           {
-            "start": 279.335,
-            "end": 299.065
+            "start": 295.51,
+            "end": 315.24
           },
           {
-            "start": 299.065,
-            "end": 302.615
+            "start": 315.24,
+            "end": 318.79
           },
           {
-            "start": 302.615,
-            "end": 318.045
+            "start": 318.79,
+            "end": 334.22
           },
           {
-            "start": 318.045,
-            "end": 368.3
+            "start": 334.22,
+            "end": 384.475
           },
           {
-            "start": 368.3,
-            "end": 392.905
+            "start": 384.475,
+            "end": 409.08
           },
           {
-            "start": 392.905,
-            "end": 424.76
+            "start": 409.08,
+            "end": 440.935
           },
           {
-            "start": 424.76,
-            "end": 451.265
+            "start": 440.935,
+            "end": 467.44
           },
           {
-            "start": 451.265,
-            "end": 454.615
+            "start": 467.44,
+            "end": 470.79
           },
           {
-            "start": 454.615,
-            "end": 479.295
+            "start": 470.79,
+            "end": 495.47
           },
           {
-            "start": 479.295,
-            "end": 497.1
+            "start": 495.47,
+            "end": 513.275
           },
           {
-            "start": 497.1,
-            "end": 513.18
+            "start": 513.275,
+            "end": 529.355
           },
           {
-            "start": 513.18,
-            "end": 534.585
+            "start": 529.355,
+            "end": 550.76
           },
           {
-            "start": 534.585,
-            "end": 538.235
+            "start": 550.76,
+            "end": 554.41
           },
           {
-            "start": 538.235,
-            "end": 557.815
+            "start": 554.41,
+            "end": 573.99
           },
           {
-            "start": 557.815,
-            "end": 585.495
+            "start": 573.99,
+            "end": 601.67
           },
           {
-            "start": 585.495,
-            "end": 635
+            "start": 601.67,
+            "end": 651.175
           },
           {
-            "start": 635,
-            "end": 637.175
+            "start": 651.175,
+            "end": 653.35
           },
           {
-            "start": 637.175,
-            "end": 657.455
+            "start": 653.35,
+            "end": 673.63
           },
           {
-            "start": 657.455,
-            "end": 674.96
+            "start": 673.63,
+            "end": 691.135
           },
           {
-            "start": 674.96,
-            "end": 694.24
+            "start": 691.135,
+            "end": 710.415
           },
           {
-            "start": 694.24,
-            "end": 720.52
+            "start": 710.415,
+            "end": 736.695
           },
           {
-            "start": 720.52,
-            "end": 748.225
+            "start": 736.695,
+            "end": 764.4
           },
           {
-            "start": 748.225,
-            "end": 762.13
+            "start": 764.4,
+            "end": 778.305
           },
           {
-            "start": 762.13,
-            "end": 765.73
+            "start": 778.305,
+            "end": 781.905
           },
           {
-            "start": 765.73,
-            "end": 775.71
+            "start": 781.905,
+            "end": 791.885
           },
           {
-            "start": 775.71,
-            "end": 785.89
+            "start": 791.885,
+            "end": 802.065
           },
           {
-            "start": 785.89,
-            "end": 797.12
+            "start": 802.065,
+            "end": 813.295
           },
           {
-            "start": 797.12,
-            "end": 806.9
+            "start": 813.295,
+            "end": 823.075
           },
           {
-            "start": 806.9,
-            "end": 834.93
+            "start": 823.075,
+            "end": 851.105
           },
           {
-            "start": 834.93,
-            "end": 859.335
+            "start": 851.105,
+            "end": 875.51
           },
           {
-            "start": 859.335,
-            "end": 884.815
+            "start": 875.51,
+            "end": 900.99
           },
           {
-            "start": 884.815,
-            "end": 903.02
+            "start": 900.99,
+            "end": 919.195
           },
           {
-            "start": 903.02,
-            "end": 929
+            "start": 919.195,
+            "end": 945.175
           },
           {
-            "start": 929,
-            "end": 937.005
+            "start": 945.175,
+            "end": 953.18
           },
           {
-            "start": 937.005,
-            "end": 969.06
+            "start": 953.18,
+            "end": 985.235
           },
           {
-            "start": 969.06,
-            "end": 992.59
+            "start": 985.235,
+            "end": 1008.765
           },
           {
-            "start": 992.59,
-            "end": 1020.97
+            "start": 1008.765,
+            "end": 1037.145
           },
           {
-            "start": 1020.97,
-            "end": 1044.425
+            "start": 1037.145,
+            "end": 1060.6
           },
           {
-            "start": 1044.425,
-            "end": 1072.305
+            "start": 1060.6,
+            "end": 1088.48
           },
           {
-            "start": 1072.305,
-            "end": 1076.205
+            "start": 1088.48,
+            "end": 1092.38
           },
           {
-            "start": 1076.205,
-            "end": 1092.935
+            "start": 1092.38,
+            "end": 1109.11
           },
           {
-            "start": 1092.935,
-            "end": 1116.99
+            "start": 1109.11,
+            "end": 1133.165
           },
           {
-            "start": 1116.99,
-            "end": 1137.47
+            "start": 1133.165,
+            "end": 1153.645
           },
           {
-            "start": 1137.47,
-            "end": 1153.15
+            "start": 1153.645,
+            "end": 1169.325
           },
           {
-            "start": 1153.15,
-            "end": 1187.355
+            "start": 1169.325,
+            "end": 1203.53
           },
           {
-            "start": 1187.355,
-            "end": 1216.085
+            "start": 1203.53,
+            "end": 1232.26
           },
           {
-            "start": 1216.085,
-            "end": 1218.785
+            "start": 1232.26,
+            "end": 1234.96
           },
           {
-            "start": 1218.785,
-            "end": 1254.09
+            "start": 1234.96,
+            "end": 1270.265
           },
           {
-            "start": 1254.09,
-            "end": 1279.795
+            "start": 1270.265,
+            "end": 1295.97
           },
           {
-            "start": 1279.795,
-            "end": 1317.925
+            "start": 1295.97,
+            "end": 1334.1
           },
           {
-            "start": 1317.925,
-            "end": 1320.25
+            "start": 1334.1,
+            "end": 1336.425
           },
           {
-            "start": 1320.25,
-            "end": 1355.205
+            "start": 1336.425,
+            "end": 1371.38
           },
           {
-            "start": 1355.205,
-            "end": 1387.985
+            "start": 1371.38,
+            "end": 1404.16
           },
           {
-            "start": 1387.985,
-            "end": 1407.34
+            "start": 1404.16,
+            "end": 1423.515
           },
           {
-            "start": 1407.34,
-            "end": 1428.22
+            "start": 1423.515,
+            "end": 1444.395
           }
         ],
-        "reusedChunks": 2,
-        "generationSeconds": 68.49001008400228,
-        "path": "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3"
+        "reusedChunks": 78,
+        "generationSeconds": 4.187487332994351,
+        "path": "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3"
       }
     }
   }

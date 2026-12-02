@@ -72,7 +72,7 @@ The base model, the adapter and the MTPLX packs are all published under the Apac
 2.0 licence. Pi is MIT-licensed. The adapter’s card links its
 training recipe, its evaluation trajectories and the TRL scripts, which is more
 than most fine-tunes publish. The harness-hub account is an organisation run by
-Hugging Face staff.
+Hugging Face staff. The same account has published adapters for other coding agents too. Qwen3.8 27B has adapters for Pi, OpenCode and Hermes Agent, plus one that merges all three. For Inkling 2 Mini, there are adapters only for Pi so far.
 
 The authors also published an earlier preview adapter trained with reasoning
 switched off. Several of the derived builds on Hugging Face, including the only

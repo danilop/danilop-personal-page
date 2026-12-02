@@ -162,8 +162,14 @@
       "sha256": "52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab",
       "bytes": 17139788,
       "contentType": "audio/mpeg",
-      "key": "originals/narration-52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3",
-      "publicKey": "media/52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3"
+      "key": "originals/narration-52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3"
+    },
+    "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3": {
+      "sha256": "d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a",
+      "bytes": 17333900,
+      "contentType": "audio/mpeg",
+      "key": "originals/narration-d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3",
+      "publicKey": "media/d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3"
     }
   },
   "outputs": {
@@ -190,12 +196,6 @@
       "bytes": 10327,
       "contentType": "image/svg+xml",
       "key": "media/2ef62750228553d75b6e2113789a8a4c888b3433488773652ba526c13f7a9124.svg"
-    },
-    "52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3": {
-      "sha256": "52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab",
-      "bytes": 17139788,
-      "contentType": "audio/mpeg",
-      "key": "media/52daf07341fa5fe4f316dfe3072910c9f0fcb7502192c70ee16d55fac264c5ab.mp3"
     },
     "63e3e397d63b16889ab6b2c709e719e1460483eef7722579dd024ffa628c2640.svg": {
       "sha256": "63e3e397d63b16889ab6b2c709e719e1460483eef7722579dd024ffa628c2640",
@@ -262,6 +262,12 @@
       "bytes": 14306156,
       "contentType": "audio/mpeg",
       "key": "media/d720f055f4feae9d36284631fcf786585d8d4dff17331f601b8c85acb0b15762.mp3"
+    },
+    "d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3": {
+      "sha256": "d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a",
+      "bytes": 17333900,
+      "contentType": "audio/mpeg",
+      "key": "media/d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3"
     },
     "ee45f083bb11627feed5b0994e90a63aba5f96d645f2f530fb455cec53c9b898.mp3": {
       "sha256": "ee45f083bb11627feed5b0994e90a63aba5f96d645f2f530fb455cec53c9b898",
