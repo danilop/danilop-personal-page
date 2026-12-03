@@ -148,7 +148,9 @@ What the imports showed (Bonsai article on 2 December 2026, Pi article on
    sends code line breaks as `<br>`, the way Medium's editor stores them, with
    no trailing newline (to confirm on the next import). Until confirmed, compare
    each code block with the article and retype it if needed: in a Medium code
-   block, Return starts a new line inside the block.
+   block, Return starts a new line inside the block. Set each code block's
+   language from the menu at its top left (Bash, JSON and so on): Medium's
+   "Auto" picked CSS for shell commands.
 7. Add one drop cap, on the first body paragraph only (Danilo's choice,
    2 December 2026): section headings already mark the breaks.
 8. Set the canonical link as above, then publish from Medium and record the copy
