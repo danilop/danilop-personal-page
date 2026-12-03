@@ -332,8 +332,16 @@ export async function mediumImportPage(payload: Payload) {
       .use(rehypeStringify)
       .process(payload.body_markdown),
   )
-    // Medium's importer turns line breaks between blocks into empty paragraphs,
-    // which show as extra space after headings.
+    // Medium's importer collapses the newlines in a code block into spaces and
+    // adds an empty code line after it. Its editor stores code line breaks as
+    // <br>, so send them that way, without the trailing newline.
+    .replace(
+      /<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/g,
+      (_, code: string) =>
+        `<pre>${code.replace(/\n+$/, "").replace(/\n/g, "<br>")}</pre>`,
+    )
+    // Whitespace between blocks is dropped too. It did not stop Medium adding an
+    // empty line after each heading, which still has to be deleted in Medium.
     .replace(
       /(<\/(?:h[1-6]|p|ul|ol|li|blockquote|pre|table|figure)>|<hr>)\s+(?=<)/g,
       "$1",

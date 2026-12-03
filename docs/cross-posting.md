@@ -105,7 +105,7 @@ remote story URL. Manual completion records the applied source revision; it is
 reported as author-confirmed rather than API-verified.
 [Medium importing](https://help.medium.com/hc/en-us/articles/214550207-Importing-a-post-to-Medium).
 
-### Medium import page — implemented 2 December 2026, first import pending
+### Medium import page — implemented 2 December 2026, used for two imports
 
 Importing the canonical article page would bring SVG figures, which Medium does
 not support, and HTML tables, which Medium does not have. Instead, each build
@@ -124,7 +124,8 @@ after the import set it to the original article under the story's **More
 settings → Advanced Settings → Customize Canonical Link**, and keep only one
 attribution if Medium adds its own footer.
 
-First real import, Bonsai article, 2 December 2026 (verified in Medium):
+What the imports showed (Bonsai article on 2 December 2026, Pi article on
+3 December 2026, both checked in Medium):
 
 1. Medium caches what it fetched for a URL. After the page changed, a second
    import of the same URL returned the cached original; adding a query string
@@ -137,13 +138,20 @@ First real import, Bonsai article, 2 December 2026 (verified in Medium):
    whole line italic, as on DEV.
 4. Medium appended a separator and "Originally published at https://www.danilop.net"
    linking to the import URL; delete both.
-5. Extra space appeared after headings. The import page's HTML had line breaks
-   between blocks, which Medium seems to turn into empty paragraphs; since
-   2 December the page has no whitespace between block elements (to confirm on
-   the next import).
-6. Add one drop cap, on the first body paragraph only (Danilo's choice,
+5. Extra space appeared after headings: Medium adds an empty heading-styled
+   line after every section heading. Removing the whitespace between blocks on
+   the import page (2 December) did not stop it on the second import
+   (3 December), so delete those empty lines in Medium: put the cursor on each
+   one and press Backspace.
+6. On the second import, code blocks lost their line breaks and indentation, and
+   each gained an empty code line after it. Since 3 December the import page
+   sends code line breaks as `<br>`, the way Medium's editor stores them, with
+   no trailing newline (to confirm on the next import). Until confirmed, compare
+   each code block with the article and retype it if needed: in a Medium code
+   block, Return starts a new line inside the block.
+7. Add one drop cap, on the first body paragraph only (Danilo's choice,
    2 December 2026): section headings already mark the breaks.
-7. Set the canonical link as above, then publish from Medium and record the copy
+8. Set the canonical link as above, then publish from Medium and record the copy
    with `npm run distribute -- --apply --reviewed --piece ID --destination medium
 --complete-manual <story URL>`.
 
