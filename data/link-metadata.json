@@ -2392,5 +2392,17 @@
     "canonicalUrl": "https://nearform.com/insights/every-october-the-bug-came-back/",
     "publishedAt": "2026-11-04",
     "source": "https://nearform.com/insights/every-october-the-bug-came-back/"
+  },
+  "https://nearform.com/insights/eighteen-operations-to-make-a-pin-redesigning-work-for-ai-agents/": {
+    "ogTitle": "Eighteen operations to make a pin: redesigning work for AI agents",
+    "ogDescription": "Most handoffs in a business process exist because of what one person can't do. Which of them do AI agents need?",
+    "ogUrl": "https://nearform.com/insights/eighteen-operations-to-make-a-pin-redesigning-work-for-ai-agents/",
+    "ogSiteName": "Nearform",
+    "ogImage": {
+      "url": "https://res.cloudinary.com/nearform-website/image/upload/f_auto,q_auto,w_1200,h_732/150.png"
+    },
+    "canonicalUrl": "https://nearform.com/insights/eighteen-operations-to-make-a-pin-redesigning-work-for-ai-agents/",
+    "publishedAt": "2026-12-09",
+    "source": "https://nearform.com/insights/eighteen-operations-to-make-a-pin-redesigning-work-for-ai-agents/"
   }
 }

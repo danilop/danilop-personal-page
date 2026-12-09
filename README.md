@@ -59,9 +59,10 @@ The new site is live at the main URL, with the historical catalogue at
 links redirect to their root equivalents. See [verification](docs/verification.md)
 for release evidence.
 
-Elsewhere has two Nearform articles, added by hand: “Neurosymbolic guardrails for AI
-agents” (29 Oct 2026) and “Every October, the bug came back” (4 Nov 2026); see
-[current site](docs/current-site.md).
+Elsewhere has three Nearform articles, added by hand: “Neurosymbolic guardrails for
+AI agents” (29 Oct 2026), “Every October, the bug came back” (4 Nov 2026) and
+“Eighteen operations to make a pin: redesigning work for AI agents” (9 Dec 2026);
+see [current site](docs/current-site.md).
 
 Third-party publication is manual: assignments prepare exports; commits and tags
 never send or update external posts. No articles are enrolled. The DEV key is
