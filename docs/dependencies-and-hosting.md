@@ -1,5 +1,18 @@
 # Dependencies and deployment
 
+## Security patches — 2026-12-09
+
+Three packages were patched to close the open Dependabot alerts:
+
+- `cross-spawn` moved from 7.0.6 to 7.1.2 in the lockfile. The Dependabot bump
+  of 2 December was reverted on 5 December because the lockfile feeds every
+  rendition recipe. This time `npm run assets:prepare` ran before the release.
+- The `minimatch` override moved from 11.0.9 to 11.0.10.
+- `filelock` in the narration requirements moved from 4.2.4 to 4.4.1. It was
+  re-resolved with `uv pip compile --upgrade-package filelock --generate-hashes`.
+
+After the patches, `npm audit` reports no vulnerabilities.
+
 ## Dependency refresh — 2026-12-02
 
 npm dependencies in both manifests moved to their latest releases, including
