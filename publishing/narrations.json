@@ -6,7 +6,7 @@
       "title": "Clever Enough to Find the Loophole",
       "speechHash": "77b461142ea1670bc89a0276f0a1be2c019654bb8f368d4db4f8e0dc24241538",
       "reviewHash": "f8650ebfecda53788dcfa1fd32052e0646fa14601d58a1e5006b7b134e412bfd",
-      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "profileHash": "96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7",
       "settings": {
         "schemaVersion": 1,
         "voice": "bm_george",
@@ -379,9 +379,9 @@
         }
       ],
       "audio": {
-        "sha256": "d720f055f4feae9d36284631fcf786585d8d4dff17331f601b8c85acb0b15762",
-        "bytes": 14306156,
-        "duration": 1192.09,
+        "sha256": "b6988301e7af83418356611e71bec390d061cd4e2c9b9469770ab4c48bd7b950",
+        "bytes": 14300108,
+        "duration": 1191.59,
         "timings": [
           {
             "start": 0,
@@ -389,288 +389,288 @@
           },
           {
             "start": 3.5,
-            "end": 9.475
+            "end": 9.45
           },
           {
-            "start": 9.475,
-            "end": 19.405
+            "start": 9.45,
+            "end": 19.38
           },
           {
-            "start": 19.405,
-            "end": 39.41
+            "start": 19.38,
+            "end": 39.36
           },
           {
-            "start": 39.41,
-            "end": 61.665
+            "start": 39.36,
+            "end": 61.59
           },
           {
-            "start": 61.665,
-            "end": 80.87
+            "start": 61.59,
+            "end": 80.82
           },
           {
-            "start": 80.87,
-            "end": 103.55
+            "start": 80.82,
+            "end": 103.475
           },
           {
-            "start": 103.55,
-            "end": 114.755
+            "start": 103.475,
+            "end": 114.68
           },
           {
-            "start": 114.755,
-            "end": 118.48
+            "start": 114.68,
+            "end": 118.405
           },
           {
-            "start": 118.48,
-            "end": 134.51
+            "start": 118.405,
+            "end": 134.41
           },
           {
-            "start": 134.51,
-            "end": 153.815
+            "start": 134.41,
+            "end": 153.74
           },
           {
-            "start": 153.815,
-            "end": 176.245
+            "start": 153.74,
+            "end": 176.17
           },
           {
-            "start": 176.245,
-            "end": 179.67
+            "start": 176.17,
+            "end": 179.595
           },
           {
-            "start": 179.67,
-            "end": 200.525
+            "start": 179.595,
+            "end": 200.425
           },
           {
-            "start": 200.525,
-            "end": 205.155
+            "start": 200.425,
+            "end": 205.055
           },
           {
-            "start": 205.155,
-            "end": 226.36
+            "start": 205.055,
+            "end": 226.235
           },
           {
-            "start": 226.36,
-            "end": 248.315
+            "start": 226.235,
+            "end": 248.19
           },
           {
-            "start": 248.315,
-            "end": 266.97
+            "start": 248.19,
+            "end": 266.845
           },
           {
-            "start": 266.97,
-            "end": 284.9
+            "start": 266.845,
+            "end": 284.775
           },
           {
-            "start": 284.9,
-            "end": 309.28
+            "start": 284.775,
+            "end": 309.155
           },
           {
-            "start": 309.28,
-            "end": 312.68
+            "start": 309.155,
+            "end": 312.555
           },
           {
-            "start": 312.68,
-            "end": 334.86
+            "start": 312.555,
+            "end": 334.685
           },
           {
-            "start": 334.86,
-            "end": 352.39
+            "start": 334.685,
+            "end": 352.215
           },
           {
-            "start": 352.39,
-            "end": 379.32
+            "start": 352.215,
+            "end": 379.145
           },
           {
-            "start": 379.32,
-            "end": 405.15
+            "start": 379.145,
+            "end": 404.9
           },
           {
-            "start": 405.15,
-            "end": 424.855
+            "start": 404.9,
+            "end": 424.58
           },
           {
-            "start": 424.855,
-            "end": 428.455
+            "start": 424.58,
+            "end": 428.18
           },
           {
-            "start": 428.455,
-            "end": 456.435
+            "start": 428.18,
+            "end": 456.16
           },
           {
-            "start": 456.435,
-            "end": 473.74
+            "start": 456.16,
+            "end": 473.465
           },
           {
-            "start": 473.74,
-            "end": 485.17
+            "start": 473.465,
+            "end": 484.895
           },
           {
-            "start": 485.17,
-            "end": 488.045
+            "start": 484.895,
+            "end": 487.77
           },
           {
-            "start": 488.045,
-            "end": 510.325
+            "start": 487.77,
+            "end": 510.05
           },
           {
-            "start": 510.325,
-            "end": 546.88
+            "start": 510.05,
+            "end": 546.605
           },
           {
-            "start": 546.88,
-            "end": 566.835
+            "start": 546.605,
+            "end": 566.56
           },
           {
-            "start": 566.835,
-            "end": 613.665
+            "start": 566.56,
+            "end": 613.39
           },
           {
-            "start": 613.665,
-            "end": 631.62
+            "start": 613.39,
+            "end": 631.345
           },
           {
-            "start": 631.62,
-            "end": 642.875
+            "start": 631.345,
+            "end": 642.6
           },
           {
-            "start": 642.875,
-            "end": 646.6
+            "start": 642.6,
+            "end": 646.325
           },
           {
-            "start": 646.6,
-            "end": 667.33
+            "start": 646.325,
+            "end": 667.055
           },
           {
-            "start": 667.33,
-            "end": 693.035
+            "start": 667.055,
+            "end": 692.735
           },
           {
-            "start": 693.035,
-            "end": 714.59
+            "start": 692.735,
+            "end": 714.265
           },
           {
-            "start": 714.59,
-            "end": 717.99
+            "start": 714.265,
+            "end": 717.69
           },
           {
-            "start": 717.99,
-            "end": 727.595
+            "start": 717.69,
+            "end": 727.295
           },
           {
-            "start": 727.595,
-            "end": 740.85
+            "start": 727.295,
+            "end": 740.55
           },
           {
-            "start": 740.85,
-            "end": 761.105
+            "start": 740.55,
+            "end": 760.805
           },
           {
-            "start": 761.105,
-            "end": 782.41
+            "start": 760.805,
+            "end": 782.085
           },
           {
-            "start": 782.41,
-            "end": 804.04
+            "start": 782.085,
+            "end": 803.69
           },
           {
-            "start": 804.04,
-            "end": 832.695
+            "start": 803.69,
+            "end": 832.32
           },
           {
-            "start": 832.695,
-            "end": 835.62
+            "start": 832.32,
+            "end": 835.245
           },
           {
-            "start": 835.62,
-            "end": 861.2
+            "start": 835.245,
+            "end": 860.825
           },
           {
-            "start": 861.2,
-            "end": 885.73
+            "start": 860.825,
+            "end": 885.28
           },
           {
-            "start": 885.73,
-            "end": 904.21
+            "start": 885.28,
+            "end": 903.76
           },
           {
-            "start": 904.21,
-            "end": 915.815
+            "start": 903.76,
+            "end": 915.365
           },
           {
-            "start": 915.815,
-            "end": 918.915
+            "start": 915.365,
+            "end": 918.465
           },
           {
-            "start": 918.915,
-            "end": 937.67
+            "start": 918.465,
+            "end": 937.245
           },
           {
-            "start": 937.67,
-            "end": 949.35
+            "start": 937.245,
+            "end": 948.925
           },
           {
-            "start": 949.35,
-            "end": 973.605
+            "start": 948.925,
+            "end": 973.18
           },
           {
-            "start": 973.605,
-            "end": 990.91
+            "start": 973.18,
+            "end": 990.485
           },
           {
-            "start": 990.91,
-            "end": 1003.015
+            "start": 990.485,
+            "end": 1002.565
           },
           {
-            "start": 1003.015,
-            "end": 1026.395
+            "start": 1002.565,
+            "end": 1025.945
           },
           {
-            "start": 1026.395,
-            "end": 1029.62
+            "start": 1025.945,
+            "end": 1029.17
           },
           {
-            "start": 1029.62,
-            "end": 1058.5
+            "start": 1029.17,
+            "end": 1058.05
           },
           {
-            "start": 1058.5,
-            "end": 1084.78
+            "start": 1058.05,
+            "end": 1084.305
           },
           {
-            "start": 1084.78,
-            "end": 1088.105
+            "start": 1084.305,
+            "end": 1087.63
           },
           {
-            "start": 1088.105,
-            "end": 1104.61
+            "start": 1087.63,
+            "end": 1104.135
           },
           {
-            "start": 1104.61,
-            "end": 1121.315
+            "start": 1104.135,
+            "end": 1120.815
           },
           {
-            "start": 1121.315,
-            "end": 1141.045
+            "start": 1120.815,
+            "end": 1140.545
           },
           {
-            "start": 1141.045,
-            "end": 1154.65
+            "start": 1140.545,
+            "end": 1154.15
           },
           {
-            "start": 1154.65,
-            "end": 1171.58
+            "start": 1154.15,
+            "end": 1171.08
           },
           {
-            "start": 1171.58,
-            "end": 1187.76
+            "start": 1171.08,
+            "end": 1187.26
           },
           {
-            "start": 1187.76,
-            "end": 1192.09
+            "start": 1187.26,
+            "end": 1191.59
           }
         ],
         "reusedChunks": 0,
-        "generationSeconds": 163.08971908304375,
-        "path": "content/pieces/clever-enough-to-find-the-loophole/assets/narration-d720f055f4feae9d36284631fcf786585d8d4dff17331f601b8c85acb0b15762.mp3"
+        "generationSeconds": 46.85625562500354,
+        "path": "content/pieces/clever-enough-to-find-the-loophole/assets/narration-b6988301e7af83418356611e71bec390d061cd4e2c9b9469770ab4c48bd7b950.mp3"
       }
     },
     "hello-brave-new-world:4c9faedb7e7ab5bc": {
@@ -678,7 +678,7 @@
       "title": "Hello, Brave New World",
       "speechHash": "939322788060a71b7164d3ba194fee07c930b6a0b922bdc996a755ecbaedb823",
       "reviewHash": "3f46ae07049721c5c623742a8170ee0f13b66d9de88276422404afaf586ac1ec",
-      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "profileHash": "96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7",
       "settings": {
         "schemaVersion": 1,
         "voice": "bm_george",
@@ -726,7 +726,7 @@
         }
       ],
       "audio": {
-        "sha256": "ee45f083bb11627feed5b0994e90a63aba5f96d645f2f530fb455cec53c9b898",
+        "sha256": "73a6cc57663093e9b00edccb2ce394b451f3edede98e74d278e46e37db1a0fbd",
         "bytes": 599084,
         "duration": 49.845,
         "timings": [
@@ -740,10 +740,10 @@
           },
           {
             "start": 7.725,
-            "end": 15.705
+            "end": 15.73
           },
           {
-            "start": 15.705,
+            "start": 15.73,
             "end": 32.085
           },
           {
@@ -756,8 +756,8 @@
           }
         ],
         "reusedChunks": 0,
-        "generationSeconds": 7.464493875042535,
-        "path": "content/pieces/hello-brave-new-world/assets/narration-ee45f083bb11627feed5b0994e90a63aba5f96d645f2f530fb455cec53c9b898.mp3"
+        "generationSeconds": 1.9032484169947566,
+        "path": "content/pieces/hello-brave-new-world/assets/narration-73a6cc57663093e9b00edccb2ce394b451f3edede98e74d278e46e37db1a0fbd.mp3"
       }
     },
     "from-first-commit-to-self-improving-agent:54dd3ddeeaa03e90": {
@@ -765,7 +765,7 @@
       "title": "From first commit to self-improving agent",
       "speechHash": "3ab9853eed2f923d1934839dfe08b4ff5ccf51cd0a3b32997d79aeb40505be6f",
       "reviewHash": "2ca25e7c316f7d5cd0500186bff471792d90a22d97522f4b239862109da6ba7f",
-      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "profileHash": "96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7",
       "settings": {
         "schemaVersion": 1,
         "voice": "bm_george",
@@ -834,7 +834,7 @@
         }
       ],
       "audio": {
-        "sha256": "d4fffa89abc374184e859f34e56c09f9732e5a9a86d050484df484e8207dd058",
+        "sha256": "6b695cd9dd9ae995ed9fc383d743828582a401a04cdd51c50597d8091226ebf8",
         "bytes": 1696940,
         "duration": 141.33,
         "timings": [
@@ -879,9 +879,9 @@
             "end": 141.33
           }
         ],
-        "reusedChunks": 10,
-        "generationSeconds": 0.5609463750151917,
-        "path": "content/pieces/from-first-commit-to-self-improving-agent/assets/narration-d4fffa89abc374184e859f34e56c09f9732e5a9a86d050484df484e8207dd058.mp3"
+        "reusedChunks": 0,
+        "generationSeconds": 6.620537333001266,
+        "path": "content/pieces/from-first-commit-to-self-improving-agent/assets/narration-6b695cd9dd9ae995ed9fc383d743828582a401a04cdd51c50597d8091226ebf8.mp3"
       }
     },
     "open-weights-on-my-laptop:5bd6d9586bf1d531": {
@@ -889,7 +889,7 @@
       "title": "Trying Inkling 2 Mini and Bonsai 2 27B on my laptop",
       "speechHash": "04da5538e36ed1dafaab485f47407e584c830b9c3c5a1ec51dd086b632532c7f",
       "reviewHash": "0ae414796e9a64f78bc8d0bdd9fab1a7b4fe0c6d41b089f0f3fcaf266cf5e620",
-      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "profileHash": "96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7",
       "settings": {
         "schemaVersion": 1,
         "voice": "bm_george",
@@ -1166,7 +1166,7 @@
         }
       ],
       "audio": {
-        "sha256": "9e6d11be50467584cc7ef1883010c7886bdd30c19b8c94f81f454b0839d32ce5",
+        "sha256": "f19358ef53be2a5fab3627626fa9bc2e3ca54555267f7bc7bf906c1142597ac0",
         "bytes": 11380364,
         "duration": 948.275,
         "timings": [
@@ -1339,9 +1339,9 @@
             "end": 948.275
           }
         ],
-        "reusedChunks": 53,
-        "generationSeconds": 3.7700784169719554,
-        "path": "content/pieces/open-weights-on-my-laptop/assets/narration-9e6d11be50467584cc7ef1883010c7886bdd30c19b8c94f81f454b0839d32ce5.mp3"
+        "reusedChunks": 0,
+        "generationSeconds": 43.172317707998445,
+        "path": "content/pieces/open-weights-on-my-laptop/assets/narration-f19358ef53be2a5fab3627626fa9bc2e3ca54555267f7bc7bf906c1142597ac0.mp3"
       }
     },
     "pi-tuned-inkling-on-my-laptop:a5a945d955758ada": {
@@ -1349,7 +1349,7 @@
       "title": "Teaching Inkling 2 Mini to think less in Pi",
       "speechHash": "209729b9d0d26adbd1d53bb70e4326282361243ce2bf810416f978e8de82b900",
       "reviewHash": "2df00f39351e47d6ef0ccf085b7f56013c603384706e8ac5be7e6c19da5f9520",
-      "profileHash": "f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231",
+      "profileHash": "96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7",
       "settings": {
         "schemaVersion": 1,
         "voice": "bm_george",
@@ -1789,7 +1789,7 @@
         }
       ],
       "audio": {
-        "sha256": "d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a",
+        "sha256": "3c6ed6b43a3c7a34d9e7cc788d2a4328dfc98fc82df630d68457abf1da1e4834",
         "bytes": 17333900,
         "duration": 1444.395,
         "timings": [
@@ -2054,9 +2054,9 @@
             "end": 1444.395
           }
         ],
-        "reusedChunks": 78,
-        "generationSeconds": 4.187487332994351,
-        "path": "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-d8bd480c00f7116d7243b9e3cfd7c38a914ce7380e5e4f6801d55658bc60ca1a.mp3"
+        "reusedChunks": 2,
+        "generationSeconds": 67.97125062499981,
+        "path": "content/pieces/pi-tuned-inkling-on-my-laptop/assets/narration-3c6ed6b43a3c7a34d9e7cc788d2a4328dfc98fc82df630d68457abf1da1e4834.mp3"
       }
     }
   }

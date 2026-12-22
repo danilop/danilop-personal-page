@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
-  "thresholds": { "citedGold": 0.8, "declined": 0.75 },
+  "thresholds": {
+    "citedGold": 0.8,
+    "declined": 0.75
+  },
   "pieces": {
     "clever-enough-to-find-the-loophole": [
       {
@@ -27,19 +30,90 @@
         "q": "What is Direct Preference Optimisation?",
         "gold": "clever-enough-to-find-the-loophole-learning-from-examples"
       },
-      { "q": "What did GPT-6 Astra cost per million tokens?", "gold": null },
+      {
+        "q": "What did GPT-6 Astra cost per million tokens?",
+        "gold": null
+      },
       {
         "q": "Which programming language does the author prefer?",
         "gold": null
       }
     ],
     "hello-brave-new-world": [
-      { "q": "What can collections develop into?", "gold": "introduction" },
+      {
+        "q": "What can collections develop into?",
+        "gold": "introduction"
+      },
       {
         "q": "Where are earlier articles, talks and videos kept?",
         "gold": "introduction"
       },
-      { "q": "How many subscribers does the newsletter have?", "gold": null }
+      {
+        "q": "How many subscribers does the newsletter have?",
+        "gold": null
+      }
+    ],
+    "pi-tuned-inkling-on-my-laptop": [
+      {
+        "q": "What does LoRA stand for, and who published the method?",
+        "gold": "pi-tuned-inkling-on-my-laptop-what-the-adapter-is"
+      },
+      {
+        "q": "How long did the merge script take on the author's Mac?",
+        "gold": "pi-tuned-inkling-on-my-laptop-getting-it-into-mtplx"
+      },
+      {
+        "q": "Why does the author use the openai-completions API setting in Pi's models.json?",
+        "gold": "pi-tuned-inkling-on-my-laptop-serving-it-and-pointing-pi-at-it"
+      },
+      {
+        "q": "How many of the create runs passed the five hidden tests?",
+        "gold": "pi-tuned-inkling-on-my-laptop-a-coding-agent-with-the-adapter"
+      },
+      {
+        "q": "How was the merged pack compared with the original pack?",
+        "gold": "pi-tuned-inkling-on-my-laptop-checking-the-merge"
+      },
+      {
+        "q": "How much did the author pay for the MacBook Pro?",
+        "gold": null
+      }
+    ],
+    "open-weights-on-my-laptop": [
+      {
+        "q": "Which two Mac apps that serve models locally were compared?",
+        "gold": "open-weights-on-my-laptop-the-machine-and-the-runtime"
+      },
+      {
+        "q": "What licence was Inkling 2 Mini released under?",
+        "gold": "open-weights-on-my-laptop-two-models"
+      },
+      {
+        "q": "How many of the 26 small task runs did Inkling pass?",
+        "gold": "open-weights-on-my-laptop-raw-speed"
+      },
+      {
+        "q": "How long did Bonsai spend on the create task compared with Inkling?",
+        "gold": "open-weights-on-my-laptop-a-coding-agent-with-a-local-model"
+      },
+      {
+        "q": "Which Linux distribution did the author use for the tests?",
+        "gold": null
+      }
+    ],
+    "from-first-commit-to-self-improving-agent": [
+      {
+        "q": "Which six stages does the deck follow?",
+        "gold": "from-first-commit-to-self-improving-agent-slides"
+      },
+      {
+        "q": "Where in London was the Claude Operators Summit hosted?",
+        "gold": "introduction"
+      },
+      {
+        "q": "How many people attended the talk?",
+        "gold": null
+      }
     ]
   }
 }

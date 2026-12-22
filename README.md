@@ -92,8 +92,8 @@ model) were deployed on 23 October 2026; see the
 
 ## Develop
 
-Use the pinned Node.js 26.13.1 LTS and npm 12.2.3. Dependencies were refreshed on
-20 November 2026; [compatibility holds, security overrides, and unresolved advisories](docs/dependencies-and-hosting.md)
+Use the pinned Node.js 26.15.1 LTS and npm 12.2.3. Dependencies were refreshed on
+22 December 2026; [compatibility holds, security overrides, and unresolved advisories](docs/dependencies-and-hosting.md)
 are documented. With nvm installed:
 
 ```sh

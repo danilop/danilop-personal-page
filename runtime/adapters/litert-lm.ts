@@ -124,45 +124,56 @@ export const litertLm: ModelRuntime = {
     progress("Starting the model…");
     const engine = await L.Engine.create({
       model: stream,
-      mainExecutorSettings: { maxNumTokens: 8192 },
+      maxNumTokens: 8192,
     });
     if (signal.aborted) {
-      await engine.delete();
+      await engine.close();
       signal.throwIfAborted();
     }
     const sessionConfig = {
       samplerParams: { type: L.SamplerType.GREEDY, temperature: 0 },
       maxOutputTokens: 512,
     };
-    const open: { delete(): Promise<void> }[] = [];
+    const open: { close(): Promise<void> }[] = [];
     let chat = await engine.createConversation({ sessionConfig });
+    let running = false;
+    let cancelled = false;
+    // A cancelled conversation cannot be reused; the next prompt starts afresh.
+    const stop = () => {
+      if (!running) return;
+      cancelled = true;
+      chat.cancel();
+    };
+    const restart = async () => {
+      await chat.close();
+      chat = await engine.createConversation({ sessionConfig });
+      cancelled = false;
+    };
     return {
       async run(prompt, onToken, runSignal) {
-        const stop = () => chat.cancel();
+        if (cancelled) await restart();
+        running = true;
         runSignal.addEventListener("abort", stop, { once: true });
         let text = "";
         try {
-          for await (const chunk of chat.sendMessageStreaming(prompt)) {
-            for (const part of chunk.content ?? [])
+          for await (const chunk of chat.sendMessageStream(prompt)) {
+            if (!chunk.content) continue; // The last chunk only ends the turn.
+            for (const part of chunk.content)
               if (typeof part !== "string" && part.type === "text")
                 text += part.text;
             onToken(text);
           }
           return text;
         } finally {
+          running = false;
           runSignal.removeEventListener("abort", stop);
         }
       },
-      stop() {
-        chat.cancel();
-      },
-      async reset() {
-        await chat.delete();
-        chat = await engine.createConversation({ sessionConfig });
-      },
+      stop,
+      reset: restart,
       async dispose() {
-        await Promise.all([chat, ...open].map((c) => c.delete()));
-        await engine.delete();
+        await Promise.all([chat, ...open].map((c) => c.close()));
+        await engine.close();
       },
       async startAgentChat(system, tools) {
         const conversation = await engine.createConversation({
@@ -173,7 +184,7 @@ export const litertLm: ModelRuntime = {
               function: {
                 name: t.name,
                 description: t.description,
-                parameters: toLiteRtSchema(t.inputSchema as Schema),
+                parameters: toLiteRtSchema(t.inputSchema),
               },
             })) as Tool[],
           },
@@ -221,7 +232,7 @@ export const litertLm: ModelRuntime = {
           },
           async dispose() {
             open.splice(open.indexOf(conversation), 1);
-            await conversation.delete();
+            await conversation.close();
           },
         };
       },

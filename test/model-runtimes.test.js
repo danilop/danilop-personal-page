@@ -224,14 +224,16 @@ test("LiteRT-LM adapter checks WebGPU and storage, caches the download, and maps
         c.sent.push(message);
         return c.replies.shift();
       },
-      async *sendMessageStreaming() {
+      async *sendMessageStream() {
+        assert.equal(c.cancelled, 0, "a cancelled conversation is not reused");
         yield { content: [{ type: "text", text: "Hi" }] };
         yield { content: [{ type: "text", text: " there" }] };
+        yield { finish_reason: "stop" };
       },
       cancel() {
         c.cancelled++;
       },
-      async delete() {
+      async close() {
         c.deleted = true;
       },
     };
@@ -246,10 +248,10 @@ test("LiteRT-LM adapter checks WebGPU and storage, caches the download, and maps
       Engine: {
         create: async (settings) => {
           modelStream = settings.model;
-          assert.equal(settings.mainExecutorSettings.maxNumTokens, 8192);
+          assert.equal(settings.maxNumTokens, 8192);
           return {
             createConversation: async (config) => conversation(config),
-            delete: async () => {
+            close: async () => {
               engineDeleted = true;
             },
           };
@@ -258,7 +260,7 @@ test("LiteRT-LM adapter checks WebGPU and storage, caches the download, and maps
     },
   });
   const { litertLm } = await import("../runtime/adapters/litert-lm.ts");
-  assert.equal(litertLm.version, "0.19.0");
+  assert.equal(litertLm.version, "0.21.0");
   const signal = new AbortController().signal;
   quota = 1e9;
   assert.match(
@@ -296,6 +298,11 @@ test("LiteRT-LM adapter checks WebGPU and storage, caches the download, and maps
     "Hi there",
   );
   assert.deepEqual(tokens, ["Hi", "Hi there"]);
+  const [stopped] = conversations;
+  await session.run("again", () => session.stop(), signal);
+  assert(stopped.cancelled > 0);
+  assert.equal(await session.run("after stop", () => {}, signal), "Hi there");
+  assert.equal(stopped.deleted, true);
   const chat = await session.startAgentChat("System.", tools);
   const c = conversations.at(-1);
   assert.equal(c.config.enableConstrainedDecoding, false);

@@ -1,5 +1,5 @@
 {
   "minimum": "2.37.12",
-  "tested": "2.41.2",
-  "linuxX64Sha256": "2db6f80635cf554a506f3b3c1d070937b87526193fb37e0ac80c8705398219da"
+  "tested": "2.44.6",
+  "linuxX64Sha256": "b708499fae77c88d3ba061ca06ac1b0391f2a743b5f23f1f727a78dff33b5b42"
 }

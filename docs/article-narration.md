@@ -216,6 +216,15 @@ certifi 2026.10.23 and other patch releases). The model, voices and encoder are
 unchanged, so the profile keeps its name. Every public rendition was regenerated
 with the new environment.
 
+On 22 December 2026 the profile hash was updated again, for the Transformers 5.27.1
+security patch and other dependency updates. The `filelock` patch of 9 December had
+changed the requirements without updating the hash, which blocked new recordings. MLX,
+MLX-Audio, the model, voices and encoder are unchanged, so the profile keeps its name.
+All 194 public segments produced the same phonemes before and after. Sample audio from
+all five articles differed from the previous environment by no more than two runs of
+that environment differ from each other (correlation 0.994). Every public rendition
+was regenerated.
+
 Also on 24 October 2026, article recordings began to include the summary as a
 spoken subtitle after the title (segment kind `subtitle`, same 0.55-second pause
 as the title). It was previously omitted by design. Subtitles are written to be

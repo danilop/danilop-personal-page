@@ -1,4 +1,4 @@
 schemaVersion: 1
 required: true
 profiles:
-  kokoro-mlx-bf16-v1: f7c7123f82e6ac6636e0d627af6c77b544cafb4a5ba0ad90e885cce53f7a7231
+  kokoro-mlx-bf16-v1: 96215ec46379a7d065c59d7dc606d049bacab5f62412e31398e8ef87333f02a7

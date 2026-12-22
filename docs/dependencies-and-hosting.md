@@ -1,5 +1,59 @@
 # Dependencies and deployment
 
+## Security patches and dependency refresh — 2026-12-22
+
+This refresh patches the five open Dependabot alerts and one advisory that only
+`npm audit` reported:
+
+- `parse5` moved from 7.3.0 to 8.1.1 through an override, because cheerio 1.2.0
+  (the latest) still asks for version 7. `parse5-parser-stream` is overridden to
+  8.1.1 to match, and `hast-util-from-html` moved to 2.1.0, which accepts parse5 8.
+- `css-what` moved to 8.1.0 through an override. cheerio and svgo still ask for
+  versions 6 and 7.
+- `semver` 6.3.1, used by Babel, moved to 6.3.2.
+- `transformers` in the narration requirements moved from 5.20.2 to 5.27.1
+  ([GHSA-p9cj-vqc4-6qf6](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6)). See
+  [the narration profile update](article-narration.md#source-and-artifact-layout).
+
+Remove the overrides when cheerio and svgo accept the patched versions. `npm audit`
+reports no vulnerabilities in either workspace.
+
+The runtime moved to **Node 26.15.1**; 26.15.0 was a security release. npm 12.2.3 is
+still the latest. npm dependencies in both manifests moved to their latest releases,
+including Astro 7.5.3, ESLint 10.17.0, Playwright 1.66.1 and the AWS SDK clients
+3.1195.0. Python requirements for content quality and code analysis were re-resolved
+(spaCy 3.8.21, Ruff 0.17.8, ty 1.5.0). ShellCheck moved to 0.12.0. CI uses uv 0.14.0,
+setup-node 7.2.0, configure-aws-credentials 6.3.3 and AWS CLI 2.44.6, whose installer
+was checked against the AWS CLI Team PGP signature before its SHA-256 was pinned.
+
+`@litert-lm/core` moved from 0.19.0 to 0.21.0, which renames parts of its API. A
+conversation can no longer be reused after it is cancelled, so the adapter starts a
+new one for the next prompt after Stop.
+
+`npm run assistant:eval` with the real model in Chrome **does not pass** its 80%
+citation threshold. The evaluation gained 14 questions for the three newest articles,
+which had none. Both versions answered the same 25 questions:
+
+| Version | Cited the gold section (threshold 80%) | Declined unanswerable (threshold 75%) | Median answer |
+| ------- | -------------------------------------- | ------------------------------------- | ------------- |
+| 0.19.0  | 68% (13 of 19)                         | 83% (5 of 6)                          | 2.2 seconds   |
+| 0.21.0  | 74% (14 of 19)                         | 83% (5 of 6)                          | 1.7 seconds   |
+
+All 8 earlier answerable questions pass on both versions. The misses are in the new
+questions, so they are an existing weakness on those articles and not a regression.
+Improving the citations there is remaining work.
+
+These packages stay behind on purpose:
+
+- **TypeScript 6.0**: typescript-eslint 8.77 supports TypeScript below 6.1 only.
+- **Puppeteer 25.19.0**: `@mermaid-js/mermaid-cli` 12.2.0 (the latest) requires
+  Puppeteer 25.
+- **MLX 0.32.4 and MLX-Audio 0.5.8** (narration): MLX 0.33.0 and MLX-Audio 0.6.13
+  are out, but MLX 0.33.0 changes the generated audio and needs an audition first.
+- **imageio-ffmpeg 0.6.0** (narration): 0.8.2 replaces the pinned FFmpeg 7.1 encoder.
+- **torch below 2.16** (narration): 2.16 removes `torch.jit.script`, which the
+  phonemiser's `curated-transformers` dependency still uses.
+
 ## Security patches — 2026-12-09
 
 Three packages were patched to close the open Dependabot alerts:
