@@ -52,11 +52,13 @@ const apps: App[] = [
     name: "LiteMind",
     kind: "App",
     caption: "Private AI",
-    tags: ["iphone"],
+    tags: ["iphone", "mac"],
     site: "https://litemind.danilop.net/",
     summary:
       "A private AI assistant that runs on your own device and works offline.",
-    devices: "iPhone and iPad on the App Store.",
+    devices:
+      "iPhone and iPad on the App Store. On the Mac, download it from its site or install it with Homebrew:",
+    brew: "brew install --cask danilop/tap/litemind",
     store: store("6837466671"),
   },
   {
@@ -70,6 +72,19 @@ const apps: App[] = [
     devices:
       "Free, for Macs with Apple silicon and macOS 27 or later. Download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/pinsharp",
+  },
+  {
+    id: "crewdash",
+    name: "Crewdash",
+    kind: "App",
+    caption: "Session dashboard",
+    tags: ["mac"],
+    site: "https://crewdash.danilop.net/",
+    summary:
+      "Shows which of your Claude Code sessions needs you, with one key per session, on screen or on a Waveshare MK20 keyboard.",
+    devices:
+      "Free, for macOS 14 or later. Coming soon to the Mac App Store. Download it from its site or install it with Homebrew:",
+    brew: "brew install --cask danilop/tap/crewdash",
   },
 ];
 

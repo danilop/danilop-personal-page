@@ -193,8 +193,9 @@ buttons and the tools, instead of tools clicking buttons.
   expiry date). Tokens are public but tied to the domain. Both trials run to
   30 March 2027 (Chrome 149–162; an earlier note of 17 November 2026 for Edge was
   wrong). The Chrome token is valid until the trial ends; Edge issues tokens of
-  about six weeks' validity (the first expires 7 December 2026) that are renewed
-  from the Edge console. The build warns 30 days before an expiry and omits
+  about six weeks' validity that are renewed from the Edge console (the first
+  expired on 7 December 2026; the token deployed on 30 December 2026 covers
+  subdomains and expires on 5 February 2027). The build warns 30 days before an expiry and omits
   expired tokens. Registration accounts and renewal dates belong in the private
   operations note.
 - **No polyfill on production pages.** `@mcp-b/global` is useful for local
@@ -394,15 +395,15 @@ in try/catch, default on). It also states which browsers support this today.
 
 ## 7. Delivery plan
 
-| Phase                          | Scope                                                                                                   | Size | Exit criteria                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
-| 0. Spikes (done)               | WebMCP flag in Chrome and Edge; Prompt API probe and JSON constraints; one downloadable assistant model | S    | Feature names, flags and Playwright launch options confirmed; model choice recorded                                        |
-| 1. Index and search (done)     | Reading index, Pagefind, search page and `/` shortcut, declarative tool attributes                      | M    | Search works in Chrome, Firefox, Safari; no-JS fallback; validate passes; index excludes drafts                            |
-| 2. Tools and WebMCP (done)     | Registry, Python controller refactor, adapter, feedback layer, `/agents/` page                          | M    | Tool Inspector lists and runs every tool; unit tests with a fake `modelContext`; no change for browsers without WebMCP     |
-| 3. Model runtimes (done)       | Descriptor variant, Prompt API and LiteRT-LM adapters, runtime order, recording changes                 | S    | Existing WebLLM experiment unchanged; Prompt API path verified on a capable Chrome; unsupported paths show static results  |
-| 4. Assistant (done)            | Loop, panel, grounding, evaluation set covering every published piece                                   | L    | Evaluation questions for each published piece answered with valid citations at an agreed rate; manual accessibility review |
-| 5. Production (done)           | Chrome and Edge origin-trial tokens, release notes                                                      | S    | Deployed and verified; token expiry warning in build                                                                       |
-| 6. Article                     | Write-up based on observed agent and model behaviour after release                                      | M    | Draft reviewed through the normal editorial workflow; linked from the “For AI agents” page once published                  |
+| Phase                      | Scope                                                                                                   | Size | Exit criteria                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0. Spikes (done)           | WebMCP flag in Chrome and Edge; Prompt API probe and JSON constraints; one downloadable assistant model | S    | Feature names, flags and Playwright launch options confirmed; model choice recorded                                        |
+| 1. Index and search (done) | Reading index, Pagefind, search page and `/` shortcut, declarative tool attributes                      | M    | Search works in Chrome, Firefox, Safari; no-JS fallback; validate passes; index excludes drafts                            |
+| 2. Tools and WebMCP (done) | Registry, Python controller refactor, adapter, feedback layer, `/agents/` page                          | M    | Tool Inspector lists and runs every tool; unit tests with a fake `modelContext`; no change for browsers without WebMCP     |
+| 3. Model runtimes (done)   | Descriptor variant, Prompt API and LiteRT-LM adapters, runtime order, recording changes                 | S    | Existing WebLLM experiment unchanged; Prompt API path verified on a capable Chrome; unsupported paths show static results  |
+| 4. Assistant (done)        | Loop, panel, grounding, evaluation set covering every published piece                                   | L    | Evaluation questions for each published piece answered with valid citations at an agreed rate; manual accessibility review |
+| 5. Production (done)       | Chrome and Edge origin-trial tokens, release notes                                                      | S    | Deployed and verified; token expiry warning in build                                                                       |
+| 6. Article                 | Write-up based on observed agent and model behaviour after release                                      | M    | Draft reviewed through the normal editorial workflow; linked from the “For AI agents” page once published                  |
 
 ### Testing
 
