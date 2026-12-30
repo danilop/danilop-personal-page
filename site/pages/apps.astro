@@ -28,9 +28,9 @@ const apps: App[] = [
     tags: ["iphone", "mac"],
     site: "https://walkalong.danilop.net/",
     summary:
-      "Personal city tours. Draw a walk on the map or pick one. A guide tells you the stories of the places you pass.",
+      "Draw a walk on the map or pick one. A guide tells you the stories of the places you pass.",
     devices:
-      "iPhone, iPad and Apple Watch on the App Store. On the Mac, download it from its site or install it with Homebrew:",
+      "iPhone, iPad and Apple Watch on the App Store, free with optional tips. On the Mac, download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/walkalong",
     store: store("6837929834"),
   },
@@ -41,7 +41,8 @@ const apps: App[] = [
     caption: "Maze adventure",
     tags: ["game", "iphone", "mac"],
     site: "https://maze.danilop.net/",
-    summary: "A cozy maze adventure with no combat.",
+    summary:
+      "A cozy maze adventure with no combat. On each floor you explore a new maze by torchlight to find the key that opens the hatch to the next floor.",
     devices:
       "iPhone and iPad on the App Store, free with in-app purchases. On the Mac, download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/maze-explorer",
@@ -57,7 +58,7 @@ const apps: App[] = [
     summary:
       "A private AI assistant that runs on your own device and works offline.",
     devices:
-      "iPhone and iPad on the App Store. On the Mac, download it from its site or install it with Homebrew:",
+      "iPhone and iPad on the App Store, free. On the Mac, download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/litemind",
     store: store("6837466671"),
   },
@@ -102,7 +103,7 @@ const filters = [
 >
   <header class="apps-heading">
     <h1>Apps & Games</h1>
-    <p>Apps and games I make for fun, to learn and to test new ideas.</p>
+    <p>Apps and games I make to play, learn and test new ideas.</p>
   </header>
 
   <nav class="apps-shelf" aria-label="All apps and games">
@@ -166,7 +167,20 @@ const filters = [
           </div>
           <p class="app-summary">{app.summary}</p>
           <p class="app-meta">{app.devices}</p>
-          {app.brew && <code class="app-brew">{app.brew}</code>}
+          {app.brew && (
+            <div class="app-brew-row">
+              <code class="app-brew">{app.brew}</code>
+              <button
+                type="button"
+                class="app-copy"
+                data-copy={app.brew}
+                aria-label={`Copy the Homebrew command for ${app.name}`}
+                hidden
+              >
+                Copy
+              </button>
+            </div>
+          )}
           <p class="app-links">
             {app.store && <a href={app.store}>{app.name} on the App Store</a>}
             <a href={app.site}>{app.name} website</a>
@@ -178,8 +192,8 @@ const filters = [
 
   <p class="trademarks">
     Apple, iPhone, iPad, Apple Watch and Mac are trademarks of Apple Inc.,
-    registered in the U.S. and other countries and regions. App Store is a
-    service mark of Apple Inc.
+    registered in the U.S. and other countries and regions. App Store and Mac
+    App Store are service marks of Apple Inc.
   </p>
 </Layout>
 
@@ -216,6 +230,22 @@ const filters = [
       });
     group.hidden = false;
   }
+
+  if (navigator.clipboard)
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      "[data-copy]",
+    )) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "");
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        } catch {
+          button.textContent = "Select and copy";
+        }
+      });
+      button.hidden = false;
+    }
 </script>
 
 <style>
@@ -418,9 +448,37 @@ const filters = [
     color: var(--muted);
   }
 
+  .app-brew-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    margin-top: 12px;
+  }
+
+  .app-copy {
+    flex: none;
+    padding: 0 12px;
+    font: 500 13px var(--sans);
+    color: var(--blue);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+  }
+
+  .app-copy:hover,
+  .app-copy:focus-visible {
+    border-color: var(--blue);
+  }
+
+  .app-copy[hidden] {
+    display: none;
+  }
+
   .app-brew {
     display: block;
-    margin-top: 12px;
+    flex: 1;
+    min-width: 0;
     padding: 8px 12px;
     overflow-x: auto;
     white-space: nowrap;
