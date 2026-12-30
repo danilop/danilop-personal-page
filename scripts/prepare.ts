@@ -403,6 +403,15 @@ async function main() {
         .webp({ quality: 90 })
         .toFile(`.generated/public/brand/${slot}.webp`);
     }
+    await fs.mkdir(".generated/public/apps/icons", { recursive: true });
+    for (const file of await fs.readdir("site-assets/apps"))
+      if (file.endsWith(".png"))
+        await sharp(await fs.readFile(`site-assets/apps/${file}`))
+          .resize({ width: 240, withoutEnlargement: true })
+          .webp({ quality: 90 })
+          .toFile(
+            `.generated/public/apps/icons/${file.replace(/\.png$/, ".webp")}`,
+          );
     await fs.cp("site-assets/licenses", ".generated/public/licenses", {
       recursive: true,
     });

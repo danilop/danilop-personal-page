@@ -144,6 +144,7 @@ and prove a theme change against the same representative content before cutover.
 - `/collections/<slug>/` — a collection introduction and table of contents.
 - `/collections/<slug>/chapters/<node-id>/` — an assembled chapter or appendix.
 - `/collections/<slug>/read/<placement-id>/` — a piece in its collection context.
+- `/apps/` — Apps & Games: links to each public app’s own site and App Store page.
 - `/archive/` — entry point for historical material; Earlier Work, styled in the new theme. `/original-site/` serves
   The Original Site, the preserved dated snapshot.
 

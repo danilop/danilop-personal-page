@@ -11,6 +11,7 @@ export async function GET() {
     ...discovery(site).writingPages.map((page) => page.url),
     "/about/",
     "/archive/",
+    "/apps/",
     ...site.articles.map((p) => p.url),
     ...site.collections.map((c) => c.url),
     ...(await loadEditions())

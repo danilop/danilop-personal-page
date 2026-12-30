@@ -220,6 +220,18 @@ does not mean their full text or transcripts exist in this repository. New
 collections may reference archived work as related material. New short links
 are not automatically assigned to the archive.
 
+### Apps and games
+
+`/apps/` (**Apps & Games** in the main navigation, before Earlier Work) lists the
+owner's apps and games that people can get today: an App Store page, or a Mac
+build that downloads (or installs with Homebrew) from the app's own site. Apps
+in TestFlight, in review or without a public build stay off the page. Each entry
+shows the app icon, an App or Game label, the app name linking its own site, a
+one-line summary, the devices on the App Store and, for a Mac build, its
+Homebrew command, then plain text links to the website and the App Store. No App Store badges or drawn devices; an
+Apple trademark credit closes the page. The list lives in
+`site/pages/apps.astro`. Implemented on a branch, 2026-12-30; not deployed.
+
 ## 5. Rich content
 
 | Element                     | Required capability                                                                           |
