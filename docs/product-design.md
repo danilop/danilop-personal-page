@@ -228,7 +228,7 @@ build that downloads (or installs with Homebrew) from the app's own site. Apps
 in TestFlight, in review or without a public build stay off the page. Each entry
 shows the app icon, an App or Game label, the app name linking its own site, a
 one-line summary, the devices on the App Store and, for a Mac build, its
-Homebrew command, then plain text links to the website and the App Store. No App Store badges or drawn devices; an
+Homebrew command, then plain text links to the website and, where it has one, the App Store. No App Store badges or drawn devices; an
 Apple trademark credit closes the page. The list lives in
 `site/pages/apps.astro`. Implemented on a branch, 2026-12-30; not deployed.
 

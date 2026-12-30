@@ -38,6 +38,15 @@ const apps = [
     devices: "iPhone and iPad on the App Store.",
     store: store("6837466671"),
   },
+  {
+    name: "Pinsharp",
+    kind: "App",
+    icon: "/apps/icons/pinsharp.webp",
+    site: "https://pinsharp.danilop.net/",
+    summary: "Makes small or blurred photos larger and sharper, on your Mac.",
+    devices: "Free, for Macs with Apple silicon and macOS 27 or later.",
+    brew: "brew install --cask danilop/tap/pinsharp",
+  },
 ];
 ---
 
@@ -75,9 +84,11 @@ const apps = [
         <li>
           <a href={app.site}>{app.name} website</a>
         </li>
-        <li>
-          <a href={app.store}>{app.name} on the App Store</a>
-        </li>
+        {app.store && (
+          <li>
+            <a href={app.store}>{app.name} on the App Store</a>
+          </li>
+        )}
       </ul>
     </article>
   ))}

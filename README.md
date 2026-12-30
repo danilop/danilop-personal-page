@@ -42,8 +42,8 @@ see [branding assets](docs/authoring-format.md#browser-icons).
   excerpts open with a direct link to the original article.
 - **Durable links:** reviewed aliases for new work at `danilop.link`, activated
   only after the canonical publication is live.
-- **Apps & Games:** `/apps/` links each public app or game to its own site and
-  App Store page.
+- **Apps & Games:** `/apps/` links each public app or game to its own site and,
+  where there is one, its App Store page.
 - **Earlier Work:** the historical catalogue in the new design. **The Original
   Site** preserves the old look, with a return link to the current website. **Elsewhere** is reserved for external writing
   published after relaunch. Empty sections stay hidden.
