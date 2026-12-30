@@ -412,6 +412,9 @@ async function main() {
           .toFile(
             `.generated/public/apps/icons/${file.replace(/\.png$/, ".webp")}`,
           );
+    await fs.cp("site-assets/apps/shots", ".generated/public/apps/shots", {
+      recursive: true,
+    });
     await fs.cp("site-assets/licenses", ".generated/public/licenses", {
       recursive: true,
     });

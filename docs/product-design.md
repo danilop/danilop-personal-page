@@ -225,12 +225,16 @@ are not automatically assigned to the archive.
 `/apps/` (**Apps & Games** in the main navigation, before Earlier Work) lists the
 owner's apps and games that people can get today: an App Store page, or a Mac
 build that downloads (or installs with Homebrew) from the app's own site. Apps
-in TestFlight, in review or without a public build stay off the page. Each entry
-shows the app icon, an App or Game label, the app name linking its own site, a
-one-line summary, the devices on the App Store and, for a Mac build, its
-Homebrew command, then plain text links to the website and, where it has one, the App Store. No App Store badges or drawn devices; an
-Apple trademark credit closes the page. The list lives in
-`site/pages/apps.astro`. Implemented on a branch, 2026-12-30; not deployed.
+in TestFlight, in review or without a public build stay off the page. Under
+the title, an icon shelf names every app with a short caption and jumps to its
+card. Filter chips (All, Games, iPhone & iPad, Mac) narrow the cards; they
+appear only with JavaScript, and without it every card shows. Each card has one
+real screenshot from the app's own site, the icon, an App or Game label, the app
+name linking its own site, a one-line summary, the devices on the App Store and,
+for a Mac build, its Homebrew command, then plain text links to the website and,
+where it has one, the App Store. No App Store badges or drawn devices; an Apple
+trademark credit closes the page. The list lives in `site/pages/apps.astro`.
+Deployed 2026-12-30.
 
 ## 5. Rich content
 

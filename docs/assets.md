@@ -36,6 +36,8 @@ Updated: 2026-10-03.
 - `site-assets/apps/*.png` are the 256 px app icons of the owner's own apps, as
   published on each app's site. Preparation writes 240 px WebP copies to
   `/apps/icons/` for the Apps & Games page.
+- `site-assets/apps/shots/*.webp` are one screenshot per app, copied unchanged
+  from each app's own site to `/apps/shots/`.
 - Inter and Newsreader are self-hosted from their Fontsource packages. Their SIL
   Open Font License files are retained under `site-assets/licenses/` and copied
   into `/licenses/` in the generated site. Third-party libraries retain their own licenses; the repository's MIT

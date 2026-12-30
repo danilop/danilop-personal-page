@@ -6,32 +6,53 @@ import Layout from "../components/Layout.astro";
 const store = (id: string) =>
   `https://apps.apple.com/app/apple-store/id${id}?pt=118014956&ct=danilop-net-apps&mt=8`;
 
-const apps = [
+interface App {
+  id: string;
+  name: string;
+  kind: "App" | "Game";
+  caption: string;
+  tags: ("game" | "iphone" | "mac")[];
+  site: string;
+  summary: string;
+  devices: string;
+  brew?: string;
+  store?: string;
+}
+
+const apps: App[] = [
   {
+    id: "walkalong",
     name: "Walkalong",
     kind: "App",
-    icon: "/apps/icons/walkalong.webp",
+    caption: "City tours",
+    tags: ["iphone", "mac"],
     site: "https://walkalong.danilop.net/",
     summary:
       "Personal city tours. Draw a walk on the map or pick one. A guide tells you the stories of the places you pass.",
-    devices: "iPhone, iPad and Apple Watch on the App Store.",
-    store: store("6837929834"),
+    devices:
+      "iPhone, iPad and Apple Watch on the App Store. On the Mac, download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/walkalong",
+    store: store("6837929834"),
   },
   {
+    id: "maze-explorer",
     name: "Maze Explorer",
     kind: "Game",
-    icon: "/apps/icons/maze-explorer.webp",
+    caption: "Maze adventure",
+    tags: ["game", "iphone", "mac"],
     site: "https://maze.danilop.net/",
     summary: "A cozy maze adventure with no combat.",
-    devices: "iPhone and iPad on the App Store. Free, with in-app purchases.",
-    store: store("1604594208"),
+    devices:
+      "iPhone and iPad on the App Store, free with in-app purchases. On the Mac, download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/maze-explorer",
+    store: store("1604594208"),
   },
   {
+    id: "litemind",
     name: "LiteMind",
     kind: "App",
-    icon: "/apps/icons/litemind.webp",
+    caption: "Private AI",
+    tags: ["iphone"],
     site: "https://litemind.danilop.net/",
     summary:
       "A private AI assistant that runs on your own device and works offline.",
@@ -39,15 +60,25 @@ const apps = [
     store: store("6837466671"),
   },
   {
+    id: "pinsharp",
     name: "Pinsharp",
     kind: "App",
-    icon: "/apps/icons/pinsharp.webp",
+    caption: "Sharper photos",
+    tags: ["mac"],
     site: "https://pinsharp.danilop.net/",
     summary: "Makes small or blurred photos larger and sharper, on your Mac.",
-    devices: "Free, for Macs with Apple silicon and macOS 27 or later.",
+    devices:
+      "Free, for Macs with Apple silicon and macOS 27 or later. Download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/pinsharp",
   },
 ];
+
+const filters = [
+  ["all", "All"],
+  ["game", "Games"],
+  ["iphone", "iPhone & iPad"],
+  ["mac", "Mac"],
+] as const;
 ---
 
 <Layout
@@ -58,40 +89,78 @@ const apps = [
     <h1>Apps & Games</h1>
     <p>Each app and game has its own site, with support and privacy pages.</p>
   </header>
-  <p class="apps-label">Available now</p>
-  {apps.map((app) => (
-    <article class="app">
-      <a class="app-icon" href={app.site} tabindex="-1" aria-hidden="true">
-        <img src={app.icon} alt="" width="120" height="120" loading="lazy" />
+
+  <nav class="apps-shelf" aria-label="All apps and games">
+    {apps.map((app) => (
+      <a href={`#${app.id}`}>
+        <img
+          class="apps-shelf-icon"
+          src={`/apps/icons/${app.id}.webp`}
+          alt=""
+          width="96"
+          height="96"
+        />
+        <span class="apps-shelf-name">{app.name}</span>
+        <span class="apps-shelf-caption">{app.caption}</span>
       </a>
-      <div class="app-body">
-        <p class="app-kind">{app.kind}</p>
-        <h2>
-          <a href={app.site}>{app.name}</a>
-        </h2>
-        <p class="app-summary">{app.summary}</p>
-        <p class="app-meta">{app.devices}</p>
-        {app.brew && (
-          <>
-            <p class="app-meta">
-              On the Mac, download it from its site or install it with Homebrew:
-            </p>
-            <code class="app-brew">{app.brew}</code>
-          </>
-        )}
-      </div>
-      <ul class="app-links">
-        <li>
-          <a href={app.site}>{app.name} website</a>
-        </li>
-        {app.store && (
-          <li>
-            <a href={app.store}>{app.name} on the App Store</a>
-          </li>
-        )}
-      </ul>
-    </article>
-  ))}
+    ))}
+  </nav>
+
+  <div class="apps-bar">
+    <p class="apps-label" data-apps-count aria-live="polite">
+      Available now · {apps.length}
+    </p>
+    <div class="apps-filters" role="group" aria-label="Show" hidden>
+      {filters.map(([id, label]) => (
+        <button
+          type="button"
+          data-filter={id}
+          aria-pressed={id === "all" ? "true" : "false"}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="apps-grid">
+    {apps.map((app) => (
+      <article class="app-card" id={app.id} data-tags={app.tags.join(" ")}>
+        <a class="app-shot" href={app.site} tabindex="-1" aria-hidden="true">
+          <img
+            src={`/apps/shots/${app.id}.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div class="app-body">
+          <div class="app-title">
+            <img
+              src={`/apps/icons/${app.id}.webp`}
+              alt=""
+              width="48"
+              height="48"
+            />
+            <div>
+              <p class="app-kind">{app.kind}</p>
+              <h2>
+                <a href={app.site}>{app.name}</a>
+              </h2>
+            </div>
+          </div>
+          <p class="app-summary">{app.summary}</p>
+          <p class="app-meta">{app.devices}</p>
+          {app.brew && <code class="app-brew">{app.brew}</code>}
+          <p class="app-links">
+            <a href={app.site}>{app.name} website</a>
+            {app.store && <a href={app.store}>{app.name} on the App Store</a>}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+
   <p class="trademarks">
     Apple, iPhone, iPad, Apple Watch and Mac are trademarks of Apple Inc.,
     registered in the U.S. and other countries and regions. App Store is a
@@ -99,13 +168,48 @@ const apps = [
   </p>
 </Layout>
 
+<script>
+  const group = document.querySelector<HTMLElement>(".apps-filters");
+  const count = document.querySelector<HTMLElement>("[data-apps-count]");
+  const cards = [...document.querySelectorAll<HTMLElement>(".app-card")];
+  if (group && count) {
+    const buttons = [
+      ...group.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    ];
+    const show = (filter: string) => {
+      let shown = 0;
+      for (const card of cards) {
+        const match =
+          filter === "all" ||
+          (card.dataset.tags ?? "").split(" ").includes(filter);
+        card.hidden = !match;
+        if (match) shown += 1;
+      }
+      for (const button of buttons)
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === filter),
+        );
+      count.textContent =
+        filter === "all"
+          ? `Available now · ${shown}`
+          : `${shown} ${shown === 1 ? "match" : "matches"}`;
+    };
+    for (const button of buttons)
+      button.addEventListener("click", () => {
+        show(button.dataset.filter ?? "all");
+      });
+    group.hidden = false;
+  }
+</script>
+
 <style>
   .apps-heading {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 60px;
     align-items: flex-end;
-    padding: 64px 0 40px;
+    padding: 56px 0 32px;
   }
 
   .apps-heading h1 {
@@ -127,6 +231,58 @@ const apps = [
     line-height: 1.45;
   }
 
+  .apps-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 24px;
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .apps-shelf a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .apps-shelf-icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 6px;
+    border-radius: 22px;
+    box-shadow:
+      0 1px 2px rgb(19 25 28 / 12%),
+      0 8px 20px rgb(19 25 28 / 10%);
+    transition: transform 0.2s ease;
+  }
+
+  .apps-shelf a:hover .apps-shelf-icon {
+    transform: translateY(-3px);
+  }
+
+  .apps-shelf-name {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .apps-shelf-caption {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .apps-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 32px 0 24px;
+  }
+
   .apps-label,
   .app-kind {
     margin: 0;
@@ -137,89 +293,138 @@ const apps = [
     color: var(--muted);
   }
 
-  .apps-label {
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .app {
+  .apps-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px 40px;
-    align-items: flex-start;
-    padding: 40px 0;
-    border-bottom: 1px solid var(--hairline);
+    gap: 8px;
   }
 
-  .app-icon {
-    flex: 0 0 120px;
+  .apps-filters[hidden] {
+    display: none;
   }
 
-  .app-icon img {
-    display: block;
-    width: 120px;
-    height: 120px;
-    border-radius: 27px;
+  .apps-filters button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 14px var(--sans);
+    cursor: pointer;
+  }
+
+  .apps-filters button:hover {
+    border-color: var(--ink);
+  }
+
+  .apps-filters button[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+    gap: 32px;
+  }
+
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dcd8cd;
+    border-radius: 6px;
+    background: #fbf9f4;
+    scroll-margin-top: 24px;
+  }
+
+  .app-card[hidden] {
+    display: none;
+  }
+
+  .app-shot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 380px;
+    overflow: hidden;
+    background: #ece8dc;
+  }
+
+  .app-shot img {
+    max-width: 88%;
+    max-height: 330px;
+    border-radius: 14px;
     box-shadow:
-      0 1px 2px rgb(19 25 28 / 12%),
-      0 8px 24px rgb(19 25 28 / 10%);
+      0 2px 6px rgb(19 25 28 / 14%),
+      0 18px 40px rgb(19 25 28 / 16%);
   }
 
   .app-body {
-    flex: 1 1 420px;
-    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28px 32px 30px;
   }
 
-  .app-kind {
-    margin-bottom: 4px;
+  .app-title {
+    display: flex;
+    gap: 14px;
+    align-items: center;
   }
 
-  .app h2 {
+  .app-title img {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+  }
+
+  .app-card h2 {
     margin: 0;
     font-family: var(--serif);
     font-weight: 500;
-    font-size: 38px;
-    letter-spacing: -0.5px;
+    font-size: 32px;
+    letter-spacing: -0.4px;
     line-height: 1.1;
   }
 
   .app-summary {
-    max-width: 560px;
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     font-family: var(--serif);
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.5;
   }
 
   .app-meta {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     font-size: 14px;
     color: var(--muted);
   }
 
   .app-brew {
-    display: inline-block;
-    max-width: 100%;
-    margin-top: 8px;
-    padding: 8px 14px;
+    display: block;
+    margin-top: 12px;
+    padding: 8px 12px;
     overflow-x: auto;
-    font-size: 13px;
     white-space: nowrap;
-    background: rgb(19 25 28 / 5%);
+    font-size: 13px;
+    background: #ece8dc;
     border: 1px solid var(--hairline);
     border-radius: 4px;
   }
 
   .app-links {
-    flex: 0 0 250px;
-    margin: 0;
-    padding: 22px 0 0;
-    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: auto 0 0;
+    padding-top: 16px;
     font-size: 15px;
   }
 
   .app-links a {
-    display: inline-block;
     padding: 10px 0;
     color: var(--blue);
     text-decoration: underline;
@@ -229,25 +434,37 @@ const apps = [
 
   .trademarks {
     max-width: 680px;
-    margin: 40px 0 0;
+    margin: 48px 0 0;
     font-size: 12px;
     line-height: 1.6;
     color: var(--muted);
   }
 
   @media (width <= 640px) {
-    .app-icon {
-      flex-basis: 76px;
+    .apps-shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .app-icon img {
-      width: 76px;
-      height: 76px;
-      border-radius: 17px;
+    .app-shot {
+      height: 300px;
     }
 
-    .app-links {
-      padding-top: 0;
+    .app-shot img {
+      max-height: 260px;
+    }
+
+    .app-body {
+      padding: 22px 20px 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apps-shelf-icon {
+      transition: none;
+    }
+
+    .apps-shelf a:hover .apps-shelf-icon {
+      transform: none;
     }
   }
 </style>
