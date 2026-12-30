@@ -168,8 +168,8 @@ const filters = [
           <p class="app-meta">{app.devices}</p>
           {app.brew && <code class="app-brew">{app.brew}</code>}
           <p class="app-links">
-            <a href={app.site}>{app.name} website</a>
             {app.store && <a href={app.store}>{app.name} on the App Store</a>}
+            <a href={app.site}>{app.name} website</a>
           </p>
         </div>
       </article>
