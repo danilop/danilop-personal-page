@@ -1,8 +1,9 @@
 ---
 import Layout from "../components/Layout.astro";
 
-// Only apps that people can get today: on the App Store, or a Mac build that
-// downloads from the app's own site. See docs/product-design.md#apps-and-games.
+// Apps that people can get today (on the App Store, or a Mac build that
+// downloads from the app's own site), plus apps the owner announces as coming
+// soon to the App Store. See docs/product-design.md#apps-and-games.
 const store = (id: string) =>
   `https://apps.apple.com/app/apple-store/id${id}?pt=118014956&ct=danilop-net-apps&mt=8`;
 
@@ -87,6 +88,18 @@ const apps: App[] = [
       "Free, for macOS 14 or later. Coming soon to the Mac App Store. Download it from its site or install it with Homebrew:",
     brew: "brew install --cask danilop/tap/crewdash",
   },
+  {
+    id: "glances",
+    name: "Glances",
+    kind: "App",
+    caption: "Little screens",
+    tags: ["iphone"],
+    site: "https://glances.danilop.net/",
+    summary:
+      "Small screens for your desk or shelf. They show the time and the weather in a style you pick on your iPhone.",
+    devices:
+      "Free, for iPhone. Coming soon to the App Store. The screens are sold separately and need the Glances firmware, which you install once from a computer.",
+  },
 ];
 
 const filters = [
@@ -124,7 +137,7 @@ const filters = [
 
   <div class="apps-bar">
     <p class="apps-label" data-apps-count aria-live="polite">
-      Available now · {apps.length}
+      {apps.length} apps and games
     </p>
     <div class="apps-filters" role="group" aria-label="Show" hidden>
       {filters.map(([id, label]) => (
@@ -222,7 +235,7 @@ const filters = [
         );
       count.textContent =
         filter === "all"
-          ? `Available now · ${shown}`
+          ? `${shown} apps and games`
           : `${shown} ${shown === 1 ? "match" : "matches"}`;
     };
     for (const button of buttons)

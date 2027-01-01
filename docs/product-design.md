@@ -224,7 +224,9 @@ are not automatically assigned to the archive.
 
 `/apps/` (**Apps & Games** in the main navigation, before Earlier Work) lists the
 owner's apps and games that people can get today: an App Store page, or a Mac
-build that downloads (or installs with Homebrew) from the app's own site. Apps
+build that downloads (or installs with Homebrew) from the app's own site. An
+app the owner announces as coming soon to the App Store is listed too, with
+those words as plain text and no store link (Glances, 2026-12-31). Other apps
 in TestFlight, in review or without a public build stay off the page. Under
 the title, an icon shelf names every app with a short caption and jumps to its
 card. Filter chips (All, Games, iPhone & iPad, Mac) narrow the cards; they
