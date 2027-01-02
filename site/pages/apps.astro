@@ -202,17 +202,21 @@ const filters = [
     line-height: 1.45;
   }
 
+  /* Icons flow like words in a centred line; text-wrap: balance evens the
+     rows (8 apps: 4 + 4, not 7 + 1). Browsers without it wrap normally. */
   .apps-shelf {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 24px;
-    padding: 28px 0 32px;
+    padding: 16px 0 20px;
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
+    text-align: center;
+    text-wrap: balance;
   }
 
   .apps-shelf a {
-    display: flex;
+    display: inline-flex;
+    width: min(140px, calc(50% - 24px));
+    margin: 12px;
+    vertical-align: top;
     flex-direction: column;
     align-items: center;
     gap: 4px;
@@ -446,10 +450,6 @@ const filters = [
   }
 
   @media (width <= 640px) {
-    .apps-shelf {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .app-shot {
       height: 300px;
     }
