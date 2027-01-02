@@ -238,7 +238,9 @@ real screenshot from the app's own site, the icon, an App or Game label, the app
 name linking its own site, a one-line summary, the devices on the App Store and,
 for a Mac build, its Homebrew command, then plain text links to the website and,
 where it has one, the App Store. No App Store badges or drawn devices; an Apple
-trademark credit closes the page. The list lives in `site/pages/apps.astro`.
+trademark credit closes the page. The list lives in `site/apps.ts`.
+`/llms.txt`, a plain-text summary for AI assistants, is built from that list and
+the published articles (`site/pages/llms.txt.ts`), so neither needs a second edit.
 Deployed 2026-12-30.
 
 ## 5. Rich content
